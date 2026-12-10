@@ -59,3 +59,32 @@
   .rd{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.ch a{transition:none}}
+
+/* the reading nook: bookshelf, floor lamp with a pull cord, and the open book */
+.cw-nook{position:absolute;right:var(--pad);top:clamp(30px,4vw,60px);z-index:1}
+.cw-nook pre{font-size:clamp(8.5px,.95vw,14px);position:relative}
+.cw-nook pre::before{content:"";position:absolute;left:30%;top:-6%;width:70%;height:115%;background:radial-gradient(closest-side at 32% 34%,rgba(242,205,120,.2),rgba(242,205,120,.06) 55%,rgba(242,205,120,0) 100%);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.cw-nook.on pre::before{opacity:1}
+.cw-nook .ta{color:#8a6c4c}                                  /* shelf wood */
+.cw-nook .ts{color:#6e5a46}.cw-nook .td{color:#7fa2d6}.cw-nook .tl{color:#8fca5a}
+.cw-nook .th{color:#5b6068;transition:color .5s}             /* lamp shade, off */
+.cw-nook .tp{color:#4a4f57}
+.cw-nook .tc{color:#9aa0a9}
+.cw-nook .tw{color:#b8b2a2;transition:color .5s}.cw-nook .ti{color:#4f6a90;transition:color .5s,text-shadow .5s}
+.cw-nook .tt{color:#6e5a46}
+.cw-nook .tg{color:#f2cd78;opacity:0;transition:opacity .6s;animation:none}
+.cw-nook.on .th{color:#f6d88e;text-shadow:0 0 8px rgba(246,216,142,.6)}
+.cw-nook.on .tg{opacity:.8}
+.cw-nook.on .tw{color:#f1e7cf}.cw-nook.on .ti{color:#9fc0f0;text-shadow:0 0 6px rgba(159,192,240,.35)}
+.nk-book,.nk-cord{all:unset;cursor:pointer;display:inline-block;font:inherit;animation:ta-grow .5s ease-out var(--d) both}
+.nk-book{color:#e8dec6;background:#3a2e24;transition:background .2s,color .2s}
+.nk-book:nth-of-type(6n+1){background:#4b2e2e}.nk-book:nth-of-type(6n+2){background:#2e3b4b}
+.nk-book:hover,.nk-book:focus-visible{background:#d6b26a;color:#1b1410}
+.nk-cord{color:#f4f6fa;font-weight:700;transition:transform .15s ease}
+.nk-cord:hover,.nk-cord:focus-visible{color:#f6d88e}
+.nk-book:focus-visible,.nk-cord:focus-visible{outline:2px solid #b9cdea;outline-offset:1px}
+.cw-nook.pull .nk-cord{transform:translateY(.55em)}
+.cw-nook .tc{display:inline-block;transition:transform .15s ease}
+.cw-nook.pull .tc{transform:translateY(.55em)}
+.nk-help{position:absolute;right:0;bottom:-26px;font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:12px;color:#4a505a}
+@media(max-width:1100px){.cw-nook{position:static;margin:18px 0 34px;overflow:hidden}.cw-nook pre{font-size:min(calc((100vw - 2 * var(--pad)) / 44.3),13px)}.nk-help{position:static;margin-top:8px}}
