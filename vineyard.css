@@ -110,3 +110,9 @@ body.vy footer.site{background:var(--bg);margin-top:0}
 .vy-months button.on{color:var(--leaf);border-color:var(--leaf)}
 .vy-months button:focus-visible{outline:2px dashed var(--leaf);outline-offset:4px}
 .vy-intro{max-width:900px}.vy-intro p{max-width:720px}
+
+/* each post title sits under a vine with hanging grapes, with leaves trailing below */
+.vy-post{container-type:inline-size}
+.vy-titlevine{margin:20px 0 18px}
+.vine-band{font-size:min(calc(100cqw / 36.4),20px);line-height:1.12;display:block}
+.vy-titlevine .vy-h{margin:.3em 0 .25em}
