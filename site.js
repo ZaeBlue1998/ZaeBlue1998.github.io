@@ -4,7 +4,7 @@ var f=document.getElementById("filters");
 if(f){f.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var c=b.dataset.f;
 f.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
 document.querySelectorAll("#grid .tile").forEach(function(t){t.hidden=!(c==="All"||t.dataset.cat===c)})})}
-var imgs=[].slice.call(document.querySelectorAll(".stack img"));
+var imgs=[].slice.call(document.querySelectorAll(".stack img,.vy-body img"));
 if(imgs.length){var lb=document.createElement("div");lb.id="lb";
 lb.innerHTML='<button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">←</button><img alt=""><button class="n" aria-label="Next">→</button>';
 document.body.appendChild(lb);var im=lb.querySelector("img"),i=0;

@@ -105,3 +105,31 @@ h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
 
 @media(hover:none){.tile:hover .frame{transform:none}}
 @media(prefers-reduced-motion:reduce){.frame::after{display:none}.tile:hover .frame{transform:none}}
+
+/* The Vineyard (blog) */
+.vy-grid .sub{line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vy-grid .frame img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover;box-shadow:none}
+.vy-type{padding:24px;align-items:flex-end;justify-content:flex-start;background:linear-gradient(160deg,#1b1f26,#121418)}
+.vy-type span{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#e9ecf2}
+.vy-t{font-size:clamp(32px,6vw,76px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:22px 0 14px;max-width:20ch}
+.vy-body{max-width:68ch;font-size:17px;line-height:1.75;color:#d6d9de}
+.vy-body p{margin:0 0 1.15em}
+.vy-body h2,.vy-body h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin:2.4em 0 .9em}
+.vy-body a{color:#b9cdea;border-bottom:1px solid rgba(185,205,234,.35)}.vy-body a:hover{border-color:#b9cdea}
+.vy-body strong{color:#fff;font-weight:600}
+.vy-body blockquote{border-left:2px solid #3a4150;margin:1.4em 0;padding-left:18px;color:#aeb4bd}
+.vy-body ul,.vy-body ol{padding-left:1.3em;margin:0 0 1.15em}
+.vy-gallery,.vy-single{margin:clamp(22px,3vw,40px) 0;display:grid;gap:clamp(8px,1.2vw,14px)}
+.vy-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.vy-gallery figure,.vy-single figure{background:#16181b;border:1px solid var(--line);overflow:hidden}
+.vy-gallery figure{aspect-ratio:4/5}
+.vy-gallery img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+.vy-gallery figure:hover img{transform:scale(1.03)}
+.vy-single figure{display:flex;justify-content:center;padding:clamp(10px,2vw,24px)}
+.vy-single img{max-height:80vh;width:auto;cursor:zoom-in}
+@media(min-width:1000px){.vy-gallery,.vy-single{width:min(100%,1040px)}}
+.vy-embed{margin:clamp(20px,3vw,34px) 0;border:1px solid var(--line);background:#16181b}
+.vy-embed iframe{display:block;width:100%;border:0}
+.sp-track iframe{height:152px}.sp-album iframe{height:352px}
+.yt{aspect-ratio:16/9}.yt iframe{height:100%}
+.vy-post .pn span{display:block}
