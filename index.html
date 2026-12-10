@@ -1,35 +1,162 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-<title>Zae Blue</title><meta name="description" content="Zae Blue — graphic design and fine art portfolio">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zae Blue</title>
+<meta name="description" content="Zae Blue: graphic design, traditional art, photography and writing, crafted by hand.">
+<meta property="og:title" content="Zae Blue"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0d0f'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%23b9cdea'%3EZ%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{background:#000;color:#fff;height:100%;overflow-x:hidden}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:4vh 0}
-nav{display:flex;flex-direction:column;align-items:center;gap:.3em;font-size:clamp(38px,5vw,100px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
-.t{display:grid;justify-items:center;color:#fff;text-decoration:none;padding:.04em .5em;outline:none}
-.t>span{grid-area:1/1;white-space:nowrap}
-.t .l{visibility:hidden;text-transform:none}
-.t1 .l{color:#d5ff88;text-transform:uppercase}.t2 .l{color:#0d00ff}.t3 .l{color:#f00}
-.t:hover .c,.t:focus-visible .c,.t.rev .c{visibility:hidden}
-.t:hover .l,.t:focus-visible .l,.t.rev .l{visibility:visible}
-.marquee{margin-top:clamp(36px,8vh,110px);overflow:hidden;width:100%;font-size:clamp(30px,4vw,84px);line-height:1.2;letter-spacing:-.01em}
-.track{display:flex;width:max-content;animation:slide 45s linear infinite;will-change:transform}
-.track>div{display:flex;flex:none}.track span{white-space:nowrap;flex:none}
+/* VOICE: a signature, quick and playful. IDEA: the name drawn by hand in keyboard characters, grown inside a vine.
+   PICTURE: the canvas of characters fills the screen. COLOUR: the site's near-black with each section's own colour.
+   TYPE: one monospace for everything on this page. LAYOUT: name centred high, doors to each section below, slogan ticker at the foot. */
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-black.woff) format("woff");font-weight:900;font-display:block}
+:root{--bg:#0c0d0f;--ink:#e6e9ee;--mute:#8d939c;--mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:var(--mono);-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logo{position:fixed;top:20px;left:clamp(18px,4vw,56px);font-size:19px;color:#e6e9ee;text-decoration:none;z-index:2}
+.logo i{font-style:normal;color:#5d6f8a}.logo b{font-weight:700}.logo s{text-decoration:none;color:#8fa6c8}
+.doors{position:fixed;left:0;right:0;top:var(--doors-top,70%);display:flex;flex-direction:column;align-items:center;gap:16px;z-index:2;padding:0 16px;pointer-events:none}
+.tag{font-size:14px;color:var(--mute);letter-spacing:.04em}
+.tag span{color:#5d6f8a}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 6px;max-width:980px;pointer-events:auto}
+nav a{--c:#e6e9ee;font-size:clamp(14px,1.25vw,17px);color:var(--c);text-decoration:none;padding:8px 10px;white-space:nowrap;border-radius:2px;transition:background .2s,color .2s}
+nav a::before{content:"[ ";color:#4a505a;transition:color .2s}nav a::after{content:" ]";color:#4a505a;transition:color .2s}
+nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
+nav a:hover::before,nav a:hover::after,nav a:focus-visible::before,nav a:focus-visible::after{color:var(--c)}
+.ticker{position:fixed;left:0;right:0;bottom:18px;overflow:hidden;font-size:14px;color:#5d6f8a;white-space:nowrap;z-index:2;pointer-events:none}
+.ticker div{display:inline-block;animation:slide 60s linear infinite}
+.ticker b{font-weight:400;color:#c9d0da}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none}}
-@media(prefers-reduced-motion:reduce){}
-@media(prefers-reduced-motion:reduce){}
-</style><link rel="stylesheet" href="cursor.css"></head>
+.hint{position:fixed;right:clamp(18px,4vw,56px);top:24px;font-size:12px;color:#4a505a;z-index:2}
+@media(max-width:640px){.hint{display:none}nav a{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+</style></head>
 <body>
+<h1 class="sr">Zae Blue</h1>
+<canvas id="c" aria-hidden="true"></canvas>
+<a class="logo" href="index.html" aria-label="Zae Blue, home"><i>~</i><s>(</s><b>zb</b><s>)</s><i>~</i></a>
+<p class="hint" aria-hidden="true">move through the letters</p>
+<div class="doors" id="doors">
+<p class="tag"><span>~-._.-~</span> crafted by hand <span>~-._.-~</span></p>
 <nav aria-label="Main">
-<a class="t t1" href="about.html"><span class="c">CLICK</span><span class="l">About</span></a>
-<a class="t t2" href="work.html"><span class="c">CLICK</span><span class="l">Graphic Art</span></a>
-<a class="t t3" href="fine-art.html"><span class="c">CLICK</span><span class="l">Fine Art</span></a>
+<a href="work.html" style="--c:#b9cdea" data-c="#b9cdea">graphic art</a>
+<a href="fine-art.html" style="--c:#d6b26a" data-c="#d6b26a">traditional art</a>
+<a href="photography.html" style="--c:#e3a33b" data-c="#e3a33b">photography</a>
+<a href="palace.html" style="--c:#7fa2d6" data-c="#7fa2d6">creative writing</a>
+<a href="vineyard.html" style="--c:#b4dc68" data-c="#b4dc68">the vineyard</a>
+<a href="about.html" style="--c:#e6e9ee" data-c="#e6e9ee">about</a>
+<a href="contact.html" style="--c:#f39abb" data-c="#f39abb">contact</a>
 </nav>
-<div class="marquee" aria-hidden="true"><div class="track"><div><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span></div><div><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span></div></div></div>
+</div>
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
 <script>
-(function(){var L=[].slice.call(document.querySelectorAll(".t"));
-L.forEach(function(a){a.addEventListener("click",function(e){
-if(window.matchMedia("(hover:none)").matches&&!a.classList.contains("rev")){e.preventDefault();L.forEach(function(x){x.classList.remove("rev")});a.classList.add("rev")}})})})();
+{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),doors=document.getElementById('doors');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace';
+// the section colours, left to right across the name
+const STOPS=['#b9cdea','#d6b26a','#e3a33b','#7fa2d6','#b884f0','#b4dc68'].map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+const RAMP=' .:-=+*#%@';
+const NOISE='#%@*+=~-:;oO&$[]{}()<>/\\|';
+let W,H,DPR,fs,cw,ch,cols,rows,cells=[],dust=[],t0=performance.now(),mx=-1e4,my=-1e4,tint=null,tintAmt=0,raf=0;
+
+document.getElementById('tk').textContent=(' great design is great art ~-._.-~').repeat(24);
+document.getElementById('tk').innerHTML=document.getElementById('tk').textContent.replace(/great design is great art/g,'<b>great design is great art</b>');
+
+function lerpStops(u){u=Math.max(0,Math.min(.999,u))*(STOPS.length-1);const i=Math.floor(u),f=u-i,a=STOPS[i],b=STOPS[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+function hex(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+
+function build(){
+  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  fs=W<640?9:W<1100?11:13;ctx.font=fs+'px '+MONO;cw=ctx.measureText('M').width;ch=Math.round(fs*1.18);
+  cols=Math.floor(W/cw);rows=Math.floor(H/ch);
+  // draw the name big on a hidden canvas, then read it back one cell at a time
+  const two=W<760, oc=document.createElement('canvas');oc.width=cols;oc.height=rows;const o=oc.getContext('2d');
+  const lines=two?['ZAE','BLUE']:['ZAE BLUE'];
+  const sx=cw/ch;                                   // squash so letters keep their shape on tall cells
+  o.save();o.scale(1,sx);o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';
+  let size=200;o.font='900 '+size+'px "Inter Display", Helvetica, Arial, sans-serif';
+  const widest=Math.max(...lines.map(l=>o.measureText(l).width));
+  size=size*(cols*(two?.84:.8))/widest;o.font='900 '+size+'px "Inter Display", Helvetica, Arial, sans-serif';
+  const lh=size*.92, cy=(rows*(two?.37:.42))/sx;
+  lines.forEach((l,i)=>o.fillText(l,cols/2,cy+(i-(lines.length-1)/2)*lh));
+  o.restore();
+  const img=o.getImageData(0,0,cols,rows).data;
+  cells=[];let top=rows,bot=0,left=cols,right=0;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const a=img[(y*cols+x)*4+3]/255;if(a<.12)continue;
+    const g=RAMP[Math.min(RAMP.length-1,Math.round(a*(RAMP.length-1)))];
+    if(g===' ')continue;
+    top=Math.min(top,y);bot=Math.max(bot,y);left=Math.min(left,x);right=Math.max(right,x);
+    cells.push({x,y,ch:g,col:null,kind:'n',born:.35+x/cols*1.1+Math.random()*.35,dx:0,dy:0,z:0});
+  }
+  const nameCount=cells.length;
+  cells.forEach(c=>c.col=lerpStops((c.x-left)/Math.max(1,right-left)));
+  // the vine grows around the name
+  const L=Math.max(1,left-4),R=Math.min(cols-2,right+4),T=Math.max(2,top-3),B=Math.min(rows-3,bot+2);
+  const wave='~-._.-~',stemC=hex('#7fae45'),leafC=[hex('#b4dc68'),hex('#8fca5a')],grapeC=[hex('#b884f0'),hex('#8a55c9')];
+  const path=[];
+  for(let x=L;x<=R;x++)path.push([x,T,wave[x%7]]);
+  for(let y=T+1;y<B;y++)path.push([R+(y%2),y,y%2?')':'(']);
+  for(let x=R;x>=L;x--)path.push([x,B,wave[(x+3)%7]]);
+  for(let y=B-1;y>T;y--)path.push([L-(y%2),y,y%2?'(':')']);
+  const n=path.length;
+  path.forEach((p,i)=>cells.push({x:p[0],y:p[1],ch:p[2],col:stemC,kind:'v',born:.1+i/n*1.8,dx:0,dy:0,z:0}));
+  const seed=s=>()=>(s=(s*16807)%2147483647)/2147483647;const rnd=seed(42);
+  for(let x=L+4;x<R-3;x+=Math.round(7+rnd()*6)){                       // leaf clumps on the top and bottom vines
+    const w=rnd()<.5?3:5,t=.1+((x-L)/(R-L))*.9*.45;
+    for(let i=0;i<w;i++){cells.push({x:x-(w>>1)+i,y:T-1,ch:'%&*'[Math.floor(rnd()*3)],col:leafC[i%2],kind:'v',born:t+.2,dx:0,dy:0,z:0});
+      if(w===5&&i>0&&i<4)cells.push({x:x-(w>>1)+i,y:T-2,ch:'%&'[Math.floor(rnd()*2)],col:leafC[1],kind:'v',born:t+.3,dx:0,dy:0,z:0})}
+    const bx=x+3;cells.push({x:bx,y:B+1,ch:'%&*'[Math.floor(rnd()*3)],col:leafC[0],kind:'v',born:1.2+t,dx:0,dy:0,z:0});
+  }
+  [[L+3,1],[R-3,1]].forEach(([gx])=>{                                   // two bunches of grapes inside the corners
+    cells.push({x:gx,y:T+1,ch:'|',col:stemC,kind:'v',born:.6,dx:0,dy:0,z:0});
+    ['OoO','oOo','O'].forEach((r,i)=>[...r].forEach((c2,j)=>cells.push({x:gx-(r.length>>1)+j,y:T+2+i,ch:c2,col:grapeC[(i+j)%2],kind:'v',born:.75+i*.08,dx:0,dy:0,z:0})));
+  });
+  [[L-1,T],[R+1,T],[L-1,B],[R+1,B]].forEach(([x,y],i)=>cells.push({x,y,ch:'@',col:leafC[0],kind:'v',born:.1+i*.5,dx:0,dy:0,z:0}));
+  // drifting specks in the background
+  dust=[];const count=Math.round(cols*rows*.012);
+  for(let i=0;i<count;i++){const x=Math.floor(Math.random()*cols),y=Math.floor(Math.random()*rows);
+    if(x>=L-2&&x<=R+2&&y>=T-3&&y<=B+2)continue;dust.push({x,y,ch:'.·\'`:'[Math.floor(Math.random()*5)],ph:Math.random()*6.28,sp:.4+Math.random()*.8})}
+  // place the doors below the vine
+  doors.style.setProperty('--doors-top',Math.min(H-170,(B+3)*ch)+'px');
+}
+
+function frame(now){
+  const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);ctx.textBaseline='top';ctx.font=fs+'px '+MONO;
+  tintAmt+=((tint?1:0)-tintAmt)*.08;
+  for(const d of dust){const a=still?.18:.08+.14*(.5+.5*Math.sin(t*d.sp+d.ph));ctx.fillStyle='rgba(140,150,165,'+a.toFixed(3)+')';ctx.fillText(d.ch,d.x*cw,d.y*ch)}
+  const R2=(W<640?60:110)**2;
+  for(const c of cells){
+    let age=still?9:t-c.born;if(age<0)continue;
+    const px=c.x*cw+cw/2,py=c.y*ch+ch/2,ddx=px-mx,ddy=py-my,d2=ddx*ddx+ddy*ddy;
+    if(!still&&d2<R2){const f=1-Math.sqrt(d2/R2),k=Math.sqrt(d2)||1;c.z=Math.max(c.z,f);c.dx+=(ddx/k)*f*3.2;c.dy+=(ddy/k)*f*3.2}
+    c.dx*=.86;c.dy*=.86;c.z*=.93;
+    let glyph=c.ch;
+    if(!still&&(age<.45||c.z>.25))glyph=NOISE[(Math.random()*NOISE.length)|0];   // scramble while growing or disturbed
+    let col=c.col;
+    if(c.kind==='n'&&tintAmt>.01&&tint){col=[col[0]+(tint[0]-col[0])*tintAmt,col[1]+(tint[1]-col[1])*tintAmt,col[2]+(tint[2]-col[2])*tintAmt]}
+    const a=Math.min(1,age/.25);
+    ctx.fillStyle='rgba('+(col[0]|0)+','+(col[1]|0)+','+(col[2]|0)+','+a.toFixed(3)+')';
+    ctx.fillText(glyph,c.x*cw+c.dx,c.y*ch+c.dy);
+  }
+  if(!still||t<.1)raf=requestAnimationFrame(frame);
+}
+function start(){cancelAnimationFrame(raf);build();t0=performance.now();raf=requestAnimationFrame(frame)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerleave',()=>{mx=my=-1e4});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget){mx=my=-1e4}});
+addEventListener('touchend',()=>{mx=my=-1e4},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(still)raf=requestAnimationFrame(frame)},150)});
+// pointing at a door washes the name in that section's colour
+document.querySelectorAll('nav a').forEach(a=>{
+  const on=()=>{tint=hex(a.dataset.c)},off=()=>{tint=null};
+  a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
+});
+(document.fonts&&document.fonts.load?document.fonts.load('900 100px "Inter Display"'):Promise.resolve()).then(start,start);
+}
 </script>
-<script src="cursor.js"></script></body></html>
+</body></html>
