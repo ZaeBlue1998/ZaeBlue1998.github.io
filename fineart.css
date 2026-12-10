@@ -1,0 +1,52 @@
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-regular.woff) format("woff");font-weight:400;font-display:swap}
+
+.fa{padding:clamp(28px,5vw,72px) var(--pad) 0}
+.fa-h{font-family:"Inter Display",var(--f);font-weight:500;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.01em;color:var(--mute);margin:0 0 clamp(18px,3vw,36px)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:clamp(18px,2.5vw,30px)}
+.sec-h h2{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(34px,4.4vw,72px);line-height:.98;letter-spacing:-.04em;text-transform:none}
+.sec-h p{font-family:"Inter Display",var(--f);font-size:clamp(15px,1.3vw,18px);color:var(--mute);max-width:52ch}
+
+/* studio wall: pieces keep their own shapes and fill each row edge to edge */
+.wall{display:flex;flex-wrap:wrap;gap:clamp(22px,2.6vw,40px) clamp(14px,1.8vw,26px)}
+.wall::after{content:"";flex-grow:999}
+.wall.is-set::after{display:none}
+.wall.is-set .pc{flex:none}
+.pc{flex:var(--ar) 1 calc(var(--ar) * clamp(150px,19vw,290px));display:flex;flex-direction:column;gap:3px;transition:opacity .35s ease}
+.pc img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.45);margin-bottom:10px;background:#16181b}
+.lb-t{font-family:"Inter Display",var(--f);font-weight:500;font-size:15px;color:var(--ink);line-height:1.3}
+.lb-m{font-family:"Inter Display",var(--f);font-size:13px;color:var(--mute);line-height:1.35}
+.wall:has(.pc:hover) .pc:not(:hover){opacity:.4}
+.pc:hover .lb-t,.pc:focus-visible .lb-t{text-decoration:underline;text-underline-offset:3px}
+.pc:focus-visible{outline:2px solid #b9cdea;outline-offset:6px}
+
+/* photo series: each one is a film strip that runs off the right edge */
+.photo{margin-top:clamp(64px,9vw,130px)}
+.series{margin-bottom:clamp(40px,5vw,72px)}
+.series-h{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:6px 24px;margin-bottom:14px}
+.series-h h3{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.035em;line-height:1}
+.series-h p{font-size:14px;line-height:1.45;color:var(--mute);max-width:72ch}
+.series-open{justify-self:start;font-family:"Inter Display",var(--f);font-size:15px;color:var(--ink);border-bottom:1px solid #4a505a;padding-bottom:1px;white-space:nowrap}
+.series-open:hover{border-color:var(--ink)}
+.series-open:focus-visible{outline:2px solid #b9cdea;outline-offset:3px}
+.tone+.tone{margin-top:22px}
+.tone-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.tone-h h4{font-family:"Inter Display",var(--f);font-weight:500;font-size:15px;color:var(--ink)}
+.tone-h h4 span{color:var(--mute);font-weight:400;margin-left:4px;font-feature-settings:"tnum"}
+.tone-nav{display:flex;gap:8px}
+.sn{all:unset;cursor:pointer;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:14px;transition:border-color .2s,opacity .2s}
+.sn:hover{border-color:#8d939c}.sn:disabled{opacity:.3;cursor:default}
+.sn:focus-visible{outline:2px solid #b9cdea;outline-offset:3px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 14px;scrollbar-width:thin;scrollbar-color:#3a3f47 transparent}
+.strip:focus-visible{outline:2px solid #b9cdea;outline-offset:-2px}
+.ph{all:unset;flex:none;scroll-snap-align:start;cursor:zoom-in;height:clamp(170px,20vw,300px)}
+.ph img{height:100%;width:auto;display:block;background:#16181b}
+.ph:focus-visible{outline:2px solid #b9cdea;outline-offset:3px}
+
+@media(max-width:700px){
+  .series-h{grid-template-columns:1fr}
+  .tone-nav{display:none}
+  .wall{gap:26px 14px}
+}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}.strip{scroll-behavior:auto}}
