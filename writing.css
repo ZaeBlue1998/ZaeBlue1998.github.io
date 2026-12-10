@@ -8,7 +8,7 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cw{padding:clamp(24px,4vw,56px) var(--pad) 0}
 .cw-h{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(40px,6vw,92px);letter-spacing:-.045em;line-height:.98;margin:20px 0 18px}
-.cw-intro{max-width:62ch;font-size:clamp(15px,1.25vw,17px);line-height:1.65;color:var(--mute);margin-bottom:clamp(32px,5vw,64px)}
+.cw-intro{font-family:"Inter Display",var(--f);word-spacing:.06em;max-width:62ch;font-size:clamp(15px,1.25vw,17px);line-height:1.65;color:var(--mute);margin-bottom:clamp(32px,5vw,64px)}
 .cw-intro b{color:var(--ink);font-weight:600}
 
 /* the book: contents on the left, the open page on the right */
