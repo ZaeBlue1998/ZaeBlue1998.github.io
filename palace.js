@@ -32,9 +32,9 @@ function note(id){
   root.innerHTML='<a class="back" href="#/">← All notes</a><h2 class="mp-t">'+esc(n.t)+'</h2><p class="mp-meta">'+esc(meta.join(' · '))+'</p><div class="mp-body">'+n.h+'</div>'+
   (out.length?'<h3 class="mp-h">Links to</h3><div class="mp-chips">'+chips(out)+'</div>':'')+
   (bk.length?'<h3 class="mp-h">Linked from</h3><div class="mp-chips">'+chips(bk)+'</div>':'');
-  document.title=n.t+' — Mind Palace — Zae Blue';window.scrollTo(0,0)}
+  document.title=n.t+' — Creative Writing — Zae Blue';window.scrollTo(0,0)}
 function route(){
   var m=location.hash.match(/^#\/(.+)$/);
-  if(m){note(decodeURIComponent(m[1]))}else{document.title='Mind Palace — Zae Blue';home();}}
+  if(m){note(decodeURIComponent(m[1]))}else{document.title='Creative Writing — Zae Blue';home();}}
 window.addEventListener('hashchange',route);route();
 })();
