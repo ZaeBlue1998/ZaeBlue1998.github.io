@@ -41,7 +41,7 @@ function drawToc(){
   var html='',shown=0;
   CH.forEach(function(c){
     var items=c.items.filter(function(n){return visible[n.id]});if(!items.length)return;shown+=items.length;
-    html+='<section class="ch"><h2>'+esc(c.label)+' <small>'+items.length+'</small></h2>'+(c.kind?'<p class="kind">'+c.kind+'</p>':'')+
+    html+='<section class="ch" data-key="'+c.key+'"><h2>'+esc(c.label)+' <small>'+items.length+'</small></h2>'+(c.kind?'<p class="kind">'+c.kind+'</p>':'')+
       '<ol>'+items.map(function(n){return'<li><a href="#'+n.id+'" data-id="'+n.id+'">'+esc(n.t)+'</a></li>'}).join('')+'</ol></section>'});
   toc.innerHTML=html;none.hidden=shown>0;mark();
 }
@@ -87,4 +87,16 @@ q.addEventListener('input',function(){
 addEventListener('hashchange',function(){route(true)});
 wide.addEventListener&&wide.addEventListener('change',function(){route(false)});
 drawToc();route(false);
+})();
+(function(){
+// reading nook: chapter books open their first piece; the lamp cord switches the lamp on and off
+var nook=document.getElementById('nook');if(!nook)return;
+var cord=nook.querySelector('.nk-cord');
+function set(on){nook.classList.toggle('on',on);cord.setAttribute('aria-pressed',on);cord.setAttribute('aria-label',on?'Pull the lamp cord to turn the lamp off':'Pull the lamp cord to turn the lamp on');try{localStorage.setItem('zb-lamp',on?'1':'0')}catch(e){}}
+try{if(localStorage.getItem('zb-lamp')==='1')set(true)}catch(e){}
+cord.addEventListener('click',function(){nook.classList.add('pull');setTimeout(function(){nook.classList.remove('pull')},180);set(!nook.classList.contains('on'))});
+nook.addEventListener('click',function(e){var b=e.target.closest('.nk-book');if(!b)return;
+  var sec=document.querySelector('.ch[data-key="'+b.dataset.ch+'"]');if(!sec)return;
+  var first=sec.querySelector('a[data-id]');if(first)location.hash='#'+first.dataset.id;
+  sec.scrollIntoView({block:'nearest'});});
 })();
