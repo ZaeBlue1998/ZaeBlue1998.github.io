@@ -51,9 +51,3 @@
 }
 @media(prefers-reduced-motion:reduce){.pc{transition:none}.strip{scroll-behavior:auto}}
 
-/* creative writing: a short doorway into the writing page */
-.writing{margin-top:clamp(40px,6vw,90px)}
-.writing .sec-h{margin-bottom:14px}
-.writing-open{display:inline-block;font-family:"Inter Display",var(--f);font-size:clamp(17px,1.5vw,20px);color:var(--ink);border-bottom:2px solid #4a505a;padding-bottom:2px}
-.writing-open:hover{border-color:var(--ink)}
-.writing-open:focus-visible{outline:2px solid #b9cdea;outline-offset:4px}
