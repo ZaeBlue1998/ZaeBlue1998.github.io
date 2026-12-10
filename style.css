@@ -133,3 +133,6 @@ h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
 .sp-track iframe{height:152px}.sp-album iframe{height:352px}
 .yt{aspect-ratio:16/9}.yt iframe{height:100%}
 .vy-post .pn span{display:block}
+
+/* project notes: a section only shows once its placeholder text has been replaced */
+.notes>div:has(>.ph){display:none}

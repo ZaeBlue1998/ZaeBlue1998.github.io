@@ -1,0 +1,67 @@
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(fonts/inter-display-regular.woff) format("woff");font-weight:400;font-display:swap}
+
+/* the room takes on the colour of whatever piece you're looking at */
+body.ix-page{--room:var(--bg);background:var(--room);transition:background-color .6s ease}
+body.ix-page header.site{background:color-mix(in srgb,var(--room) 86%,transparent)}
+
+.ix{padding:clamp(28px,5vw,72px) var(--pad) 0;position:relative}
+.ix-h{font-family:"Inter Display",var(--f);font-weight:500;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.01em;color:var(--mute);margin:0 0 6px}
+
+.ix-filter{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;font-family:"Inter Display",var(--f);font-size:clamp(17px,1.5vw,20px);color:var(--mute);margin-bottom:clamp(20px,3.5vw,44px)}
+.ix-total{color:#6b717a}
+.ix-dd{position:relative}
+.ix-dd>button{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:4px;color:var(--ink);border-bottom:2px solid transparent;padding:2px 0;transition:border-color .2s}
+.ix-dd>button sup{font-size:.62em;color:var(--mute);font-feature-settings:"tnum";position:relative;top:-.15em}
+.ix-dd>button svg{width:10px;height:6px;align-self:center;margin-left:3px;fill:none;stroke:var(--mute);stroke-width:1.5;transition:transform .25s}
+.ix-dd>button:hover,.ix-dd>button[aria-expanded=true]{border-color:var(--ink)}
+.ix-dd>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.ix-dd>button:focus-visible{outline:2px solid #b9cdea;outline-offset:4px}
+
+/* the mini index that drops from each type */
+.ix-menu{position:absolute;left:-18px;top:calc(100% + 10px);width:min(520px,calc(100vw - 2 * var(--pad)));background:#15171b;border:1px solid #2a2d33;box-shadow:0 28px 70px rgba(0,0,0,.55);padding:8px 18px;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}
+.ix-menu[hidden]{display:none}
+.ix-menu ul{list-style:none;margin:0;padding:0}
+.ix-menu li+li{border-top:1px solid #23262b}
+.ix-menu a{display:grid;grid-template-columns:40px 1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:12px 0;color:var(--ink)}
+.ix-menu img{grid-row:span 2;width:40px;height:50px;object-fit:contain;object-position:left center}
+.ix-menu b{font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.05;transition:opacity .25s}
+.ix-menu span{grid-column:2;font-size:13px;color:var(--mute);line-height:1.35}
+.ix-menu i{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;color:var(--mute);font-feature-settings:"tnum";white-space:nowrap}
+.ix-menu ul:hover a:not(:hover) b{opacity:.35}
+.ix-menu a:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
+
+.ix-list{list-style:none;padding:0;margin:0}
+.ix-list li[hidden]{display:none}
+.ix-list a{display:grid;grid-template-columns:1fr minmax(200px,22%);align-items:end;gap:24px;padding:clamp(18px,2.2vw,32px) 0;color:var(--ink);position:relative}
+.ix-name{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(30px,4.4vw,72px);line-height:.98;letter-spacing:-.04em;padding-bottom:.04em;transition:opacity .35s ease,color .35s ease;overflow-wrap:anywhere}
+.ix-info{display:grid;gap:2px;font-family:"Inter Display",var(--f);font-size:14px;line-height:1.35;color:var(--mute);padding-bottom:.45em;transition:opacity .35s ease}
+.ix-cat{color:var(--ink)}
+.ix-thumb{display:none}
+
+/* hovering one title quiets the rest */
+.ix-list.is-looking a{}
+.ix-list.is-looking a:not(.is-on) .ix-name{opacity:.16}
+.ix-list.is-looking a:not(.is-on) .ix-info{opacity:.25}
+.ix-list a:focus-visible{outline:none}
+.ix-list a:focus-visible .ix-name{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+
+/* the piece that follows the cursor */
+.ix-float{position:fixed;left:0;top:0;z-index:4;pointer-events:none;margin:0;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .25s ease;will-change:transform}
+.ix-float.on{opacity:1}
+.ix-float img{display:block;width:auto;height:auto;max-width:min(26vw,380px);max-height:46vh;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+
+/* touch screens and narrow windows: no hover, so each title carries its own small image */
+@media (hover:none),(max-width:760px){
+  .ix-dd{position:static}
+  .ix-menu{left:0;right:0;width:auto}
+  .ix-menu i{display:none}
+  .ix-float{display:none}
+  .ix-list a{grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;padding:20px 0}
+  .ix-thumb{display:block;grid-row:span 2;width:64px;height:80px;object-fit:contain;object-position:left center}
+  .ix-name{font-size:clamp(24px,7vw,36px)}
+  .ix-info{grid-column:2;padding:0}
+  .ix-sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){body.ix-page,.ix-name,.ix-info,.ix-float{transition:none}}
