@@ -158,3 +158,70 @@ h2{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
   .nav-menu a+a{border-top:0}
   .nav-menu a[aria-current=page]{border-color:#9aa0a9}
 }
+
+/* ===== text art: the site's hand-drawn signature, built from keyboard characters ===== */
+.ta{margin:0;font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;line-height:1.12;letter-spacing:0;white-space:pre;user-select:none;color:var(--mute)}
+.ta span{display:inline-block;animation:ta-grow .5s ease-out var(--d) both}
+@keyframes ta-grow{from{opacity:0;transform:translateY(.35em) scale(.6)}to{opacity:1;transform:none}}
+.ta-wrap{container-type:inline-size}
+.ta-band{font-size:min(calc(100cqw / 48.3),15px);display:block;overflow:hidden}
+/* Graphic Art: printer's marks in the steel blue of the logo, with a CMYK bar */
+.ta-print .ta{color:#b9cdea}.ta-print .tb{color:#6b7380}.ta-print .tc{color:#39c3ef}.ta-print .tm{color:#e8459a}.ta-print .ty{color:#f2d33c}.ta-print .tk{color:#e6e9ee}
+/* Traditional Art: a gilded frame */
+.ta-frame .ta{color:#d6b26a}.ta-frame .tb{color:#8a7a5c}
+/* Photography: film edge in amber */
+.ta-film .ta{color:#5b6068}.ta-film .tb{color:#e3a33b}.ta-film .tc{color:#f0c27a}
+/* Creative Writing: paper and ink */
+.ta-book .ta{color:#e8dec6}.ta-book .tb{color:#7fa2d6}.ta-book .tc{color:#d6b26a}
+/* About: the portrait, light on dark */
+.ta-portrait .ta{color:#f4f7ff}.ta-portrait .tb{color:#b9cdea}.ta-portrait .tc{color:#58657c}
+/* not found */
+.ta-lost .ta{color:#b9cdea}.ta-lost .tb{color:#7fae45}.ta-lost .tc{color:#b884f0}
+
+/* signature mark beside the name, and the sign-off in every footer */
+.ta-sig{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;margin-right:10px;-webkit-text-fill-color:initial;background:none}
+.ta-sig span,.ta-signoff span{-webkit-text-fill-color:currentColor}
+.ta-s1{color:#5d6f8a}.ta-s2{color:#8fa6c8}.ta-s3{color:#e6e9ee;font-weight:700}.ta-s4{color:var(--mute)}
+.ta-signoff{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:0;text-transform:none;margin:0;white-space:nowrap}
+@media(max-width:700px){.ta-signoff{order:3;width:100%;white-space:normal}}
+
+/* small character dividers */
+.ta-rule{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:14px;letter-spacing:.1em;color:#3f4550;text-align:center;white-space:nowrap;overflow:hidden;margin:clamp(36px,6vw,80px) 0}
+
+/* menu links get printer's brackets when you point at them */
+header nav a{position:relative}
+header nav>a::before,header nav>a::after,.nav-dd>a::before{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;letter-spacing:0;color:#b9cdea;position:absolute;top:50%;transform:translateY(-55%);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+header nav>a::before,.nav-dd>a::before{content:"[";left:-.9em}
+header nav>a::after{content:"]";right:-.9em}
+header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible::before,header nav>a:focus-visible::after,.nav-dd:hover>a::before{opacity:1}
+@media(hover:none),(max-width:700px){header nav>a::before,header nav>a::after,.nav-dd>a::before{display:none}}
+@media(prefers-reduced-motion:reduce){.ta span{animation:none}}
+.about-ta{width:min(88vw,600px);margin:clamp(10px,2vw,24px) auto clamp(18px,3vw,36px);container-type:inline-size;text-align:center}
+.about-ta .ta{display:inline-block;text-align:left;font-size:min(calc(100cqw / 38.6),15px);line-height:1}
+.about-ta figcaption{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:12px;color:var(--mute);margin-top:12px}
+.cw{position:relative}
+.cw-book-art{position:absolute;right:var(--pad);top:clamp(44px,5vw,76px)}
+.cw-book-art .ta{font-size:clamp(9px,1.05vw,14px)}
+@media(max-width:900px){.cw-book-art{position:static;margin:18px 0 0}.cw-book-art .ta{font-size:min(calc((100vw - 2 * var(--pad)) / 24.8),13px)}}
+.lost{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px var(--pad);gap:22px}
+.lost .ta{font-size:clamp(11px,2.2vw,24px);text-align:left}
+.lost h1{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.03em}
+.lost p{color:var(--mute);max-width:44ch;line-height:1.6}
+.lost nav{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center}
+.lost nav a{color:var(--ink);border-bottom:1px solid #4a505a;padding-bottom:2px}.lost nav a:hover{border-color:var(--ink)}
+.ta-band2{display:flex;align-items:flex-start;gap:0;overflow:hidden;font-size:clamp(9px,1.02vw,15px);margin:0}
+.ta-band2 .ta{flex:none;font-size:1em}
+.ta-band2 .ta-fill{flex:1 1 0;min-width:0;overflow:hidden}
+.ta-band2.ta-film{display:block}.ta-band2.ta-film .ta-fill{display:block;width:100%}
+.photo-page .ta-band2.ta-film:last-of-type{margin-bottom:clamp(18px,2.4vw,30px)}
+.cw-book-art .ta{font-size:clamp(10px,1.22vw,17px)}
+.about-ta .ta{font-size:min(calc(100cqw / 36.2),15px);line-height:1.02}
+
+/* About: each collage photo sits in its own text-art frame, like prints pinned to a board */
+.collage img{border:15px solid transparent;border-image-slice:16;border-image-width:15px;border-image-repeat:round;padding:6px;background:#14161a;background-clip:padding-box}
+.collage img.c1{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%23e6e9ee%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%23e6e9ee%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%23e6e9ee%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%23e6e9ee%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%238fa6c8%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E--%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%238fa6c8%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E--%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%238fa6c8%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%238fa6c8%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C/text%3E%3C/svg%3E")}
+.collage img.c2{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%23b4dc68%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%40%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%23b4dc68%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%40%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%23b4dc68%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%40%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%23b4dc68%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%40%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%237fae45%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E~-%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%237fae45%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E~-%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%237fae45%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3A%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%237fae45%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3A%3C/text%3E%3C/svg%3E")}
+.collage img.c3{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%23d6b26a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2A%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%23d6b26a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2A%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%23d6b26a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2A%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%23d6b26a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2A%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%238a7a5c%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3D-%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%238a7a5c%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3D-%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%238a7a5c%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%C2%A6%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%238a7a5c%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%C2%A6%3C/text%3E%3C/svg%3E")}
+.collage img.c4{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%23b884f0%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%23b884f0%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%23b884f0%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%23b884f0%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%238a55c9%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E..%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%238a55c9%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E..%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%238a55c9%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E.%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%238a55c9%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E.%3C/text%3E%3C/svg%3E")}
+/* Traditional Art: room between the gold frame and the first row of work */
+.studio .sec-h+.ta-band2{margin-bottom:clamp(22px,3vw,40px)}
