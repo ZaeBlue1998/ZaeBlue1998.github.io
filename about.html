@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Zae Blue</title><meta name="description" content="Zae Blue — graphic design portfolio">
+<meta property="og:title" content="About — Zae Blue"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0d0f'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%23b9cdea'%3EZ%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><style>
+.about{padding:clamp(24px,5vw,70px) var(--pad) 0;text-align:center}
+.about h1,.about .say{font-weight:700;letter-spacing:-.035em;line-height:1.02;text-transform:none}
+.about h1{font-size:clamp(40px,9vw,150px);display:inline-block;position:relative;margin:0 auto}
+.collage{position:relative;width:min(88vw,760px);aspect-ratio:760/410;margin:clamp(18px,3vw,40px) auto clamp(30px,6vw,90px);touch-action:none}
+.collage img{position:absolute;height:auto;cursor:grab;user-select:none;-webkit-user-drag:none;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}
+.collage img.drag{cursor:grabbing;transition:none;z-index:9;transform:scale(1.03)}
+.collage .c1{left:0;top:12.4%;width:33.3%}.collage .c2{left:30.5%;top:0;width:27.1%}
+.collage .c3{left:50%;top:30.7%;width:43%}.collage .c4{left:77.8%;top:4.6%;width:22.2%}
+.about .say{font-size:clamp(32px,7.4vw,124px);max-width:11.5em;margin:0 auto}
+.about .say .ph{display:block;font-size:15px;letter-spacing:.02em;font-weight:400;color:var(--mute);margin:28px auto 0;line-height:1.5;max-width:44ch}
+.about h1 .cur{position:absolute;right:-.95em;bottom:-.05em;width:.7em;animation:poke 1.8s ease-in-out infinite}
+.about h1 .cur img{display:block;width:100%;height:auto}
+.about h1 .cur::after{content:"";position:absolute;left:8%;bottom:6%;width:34%;aspect-ratio:1;border:2px solid #b9cdea;border-radius:50%;opacity:0;transform:scale(.3);animation:ring 1.8s ease-out infinite}
+@keyframes poke{0%,45%,100%{transform:translate(0,0)}60%{transform:translate(-.12em,.12em) scale(.94)}75%{transform:translate(0,0)}}
+@keyframes ring{0%,55%{opacity:0;transform:scale(.3)}62%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+.collage.hint img{animation:nudge 1s ease-in-out 1.4s 2}
+.collage.hint .c2{animation-delay:1.55s}.collage.hint .c3{animation-delay:1.7s}.collage.hint .c4{animation-delay:1.85s}
+@keyframes nudge{30%{transform:translate(-5px,4px) rotate(-1.5deg)}65%{transform:translate(4px,-3px) rotate(1deg)}}
+.about .say2{font-size:clamp(26px,5.4vw,84px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:clamp(48px,8vw,120px) auto 0;max-width:15em}
+.about .say2 span{display:block}.about .say2 span+span{margin-top:.5em}
+.about .enjoy{font-size:clamp(20px,3vw,44px);font-weight:600;letter-spacing:-.02em;color:#c4c9d1;margin:clamp(48px,8vw,110px) auto 0}
+.about .cta{display:inline-block;font-size:clamp(30px,6.4vw,104px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:clamp(24px,4vw,56px) auto 0;border-bottom:.06em solid #6a7fa0;transition:border-color .3s}
+.about .cta:hover{border-color:#f2f8ff}
+.about .sign{display:block;margin:clamp(28px,5vw,64px) auto 0;font-size:clamp(22px,3.4vw,48px);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.about h1 .cur,.about h1 .cur::after,.collage.hint img{animation:none}}
+.about .blog{display:inline-block;font-size:clamp(18px,2.6vw,38px);font-weight:600;letter-spacing:-.02em;color:#d5ff88;margin:clamp(28px,4vw,52px) auto 0;border-bottom:2px solid transparent;transition:border-color .3s}
+.about .blog:hover{border-color:#d5ff88}
+.about .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:clamp(28px,4vw,56px) 0 0}.about .socials a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d5ff88;border-bottom:1px solid transparent;transition:border-color .3s}.about .socials a:hover{border-color:#d5ff88}
+.about .infl{display:block;width:max-content;margin-left:auto;margin-right:auto;font-size:clamp(16px,2vw,26px);color:#fff}.about .infl:hover{border-color:#fff}
+.about .blog+.cta{display:table;margin-left:auto;margin-right:auto}
+</style>
+<link rel="stylesheet" href="cursor.css"></head>
+<body>
+<header class="site"><a class="brand chrome-blue" href="index.html">Zae Blue</a><nav><a href="work.html">Graphic Art</a><a href="fine-art.html">Fine Art</a><a href="palace.html">Mind Palace</a><a href="about.html" class=on>About</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<section class="about">
+<h1>hey, it's me<span class="cur" aria-hidden="true"><img src="about-cursor.png" alt="" width="84" height="97"></span></h1>
+<div class="collage hint" id="collage">
+<img class="c2" src="about-2.png" alt="Childhood photo in an orange flight suit" draggable="false">
+<img class="c1" src="about-1.png" alt="Childhood portrait with a motorcycle helmet" draggable="false">
+<img class="c3" src="about-3.png" alt="Childhood photo with a toy blaster" draggable="false">
+<img class="c4" src="about-4.png" alt="Childhood photo on a swing outdoors" draggable="false">
+</div>
+<p class="say">i'm a graphic designer, I believe good design starts with good communication, but truly great design speaks for itself.</p>
+<p class="say2"><span>the best design is clever and obvious</span><span>the best art is honest and vulnerable</span></p>
+<p class="enjoy">I hope you enjoy what you see</p>
+<a class="blog" href="https://demarcomiller.wordpress.com" target="_blank" rel="noopener">read my blog, The Vineyard &nearr;</a>
+<a class="cta" href="contact.html">let's make something together</a>
+<a class="blog infl" href="influences.html">who inspires me &rarr;</a>
+<p class="socials"><a href="https://steamcommunity.com/profiles/76561199822963286/" target="_blank" rel="noopener">Steam &nearr;</a><a href="https://retro.app/@marcisbored?s=NEy8Rk" target="_blank" rel="noopener">Retro &nearr;</a><a href="https://www.strava.com/athletes/181437238" target="_blank" rel="noopener">Strava &nearr;</a></p>
+<span class="sign chrome-blue">Zae Blue</span>
+</section>
+</main>
+<script>
+(function(){var c=document.getElementById("collage");if(!c)return;var z=5,cur=null;
+c.addEventListener("pointerdown",function(e){var t=e.target;if(t.tagName!=="IMG")return;e.preventDefault();cur={el:t,x:e.clientX,y:e.clientY,l:t.offsetLeft,t:t.offsetTop};
+c.classList.remove("hint");t.style.zIndex=++z;t.classList.add("drag");t.setPointerCapture(e.pointerId)});
+c.addEventListener("pointermove",function(e){if(!cur)return;cur.el.style.left=(cur.l+e.clientX-cur.x)+"px";cur.el.style.top=(cur.t+e.clientY-cur.y)+"px"});
+function end(){if(cur){cur.el.classList.remove("drag");cur=null}}
+c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end)})();
+</script>
+<footer class="site"><a href="mailto:Demarcom116@gmail.com">Demarcom116@gmail.com</a><span>© <span id="yr">2026</span> Zae Blue</span></footer>
+<script src="site.js"></script>
+<script src="cursor.js"></script></body></html>

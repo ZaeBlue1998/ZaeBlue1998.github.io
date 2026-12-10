@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zae Blue</title><meta name="description" content="Zae Blue — graphic design and fine art portfolio">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{background:#000;color:#fff;height:100%;overflow-x:hidden}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:4vh 0}
+nav{display:flex;flex-direction:column;align-items:center;gap:.3em;font-size:clamp(38px,5vw,100px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+.t{display:grid;justify-items:center;color:#fff;text-decoration:none;padding:.04em .5em;outline:none}
+.t>span{grid-area:1/1;white-space:nowrap}
+.t .l{visibility:hidden;text-transform:none}
+.t1 .l{color:#d5ff88;text-transform:uppercase}.t2 .l{color:#0d00ff}.t3 .l{color:#f00}
+.t:hover .c,.t:focus-visible .c,.t.rev .c{visibility:hidden}
+.t:hover .l,.t:focus-visible .l,.t.rev .l{visibility:visible}
+.marquee{margin-top:clamp(36px,8vh,110px);overflow:hidden;width:100%;font-size:clamp(30px,4vw,84px);line-height:1.2;letter-spacing:-.01em}
+.track{display:flex;width:max-content;animation:slide 45s linear infinite;will-change:transform}
+.track>div{display:flex;flex:none}.track span{white-space:nowrap;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+@media(prefers-reduced-motion:reduce){}
+@media(prefers-reduced-motion:reduce){}
+</style><link rel="stylesheet" href="cursor.css"></head>
+<body>
+<nav aria-label="Main">
+<a class="t t1" href="about.html"><span class="c">CLICK</span><span class="l">About</span></a>
+<a class="t t2" href="work.html"><span class="c">CLICK</span><span class="l">Graphic Art</span></a>
+<a class="t t3" href="fine-art.html"><span class="c">CLICK</span><span class="l">Fine Art</span></a>
+</nav>
+<div class="marquee" aria-hidden="true"><div class="track"><div><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span></div><div><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span><span>Great Design is Great Art&nbsp;-&nbsp;</span></div></div></div>
+<script>
+(function(){var L=[].slice.call(document.querySelectorAll(".t"));
+L.forEach(function(a){a.addEventListener("click",function(e){
+if(window.matchMedia("(hover:none)").matches&&!a.classList.contains("rev")){e.preventDefault();L.forEach(function(x){x.classList.remove("rev")});a.classList.add("rev")}})})})();
+</script>
+<script src="cursor.js"></script></body></html>
