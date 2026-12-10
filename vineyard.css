@@ -100,3 +100,13 @@ body.vy footer.site{background:var(--bg);margin-top:0}
   .vy-pn{grid-template-columns:1fr}.vy-pn .ol{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.vine span,.vine-title h1,.vine-title p{animation:none}.vy-pic,.vy-feat-img img{transition:none}}
+
+/* filter by month: plain and informal */
+.vy-months{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 18px;font-size:16px}
+.vy-months span{color:var(--mute)}
+.vy-months button{all:unset;cursor:pointer;color:var(--soft);border-bottom:2px solid transparent;padding:2px 0;transition:color .2s,border-color .2s}
+.vy-months button i{font-style:normal;color:var(--mute);font-size:.85em;margin-left:2px}
+.vy-months button:hover{color:var(--ink)}
+.vy-months button.on{color:var(--leaf);border-color:var(--leaf)}
+.vy-months button:focus-visible{outline:2px dashed var(--leaf);outline-offset:4px}
+.vy-intro{max-width:900px}.vy-intro p{max-width:720px}
