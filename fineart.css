@@ -51,3 +51,4 @@
 }
 @media(prefers-reduced-motion:reduce){.pc{transition:none}.strip{scroll-behavior:auto}}
 
+.photo-page{margin-top:0}
