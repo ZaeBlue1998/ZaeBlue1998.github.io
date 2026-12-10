@@ -37,7 +37,6 @@ nav a:hover::before,nav a:hover::after,nav a:focus-visible::before,nav a:focus-v
 <h1 class="sr">Zae Blue</h1>
 <canvas id="c" aria-hidden="true"></canvas>
 <a class="logo" href="index.html" aria-label="Zae Blue, home"><i>~</i><s>(</s><b>zb</b><s>)</s><i>~</i></a>
-<p class="hint" aria-hidden="true">move through the letters</p>
 <div class="doors" id="doors">
 <p class="tag"><span>~-._.-~</span> crafted by hand <span>~-._.-~</span></p>
 <nav aria-label="Main">
@@ -80,7 +79,7 @@ function build(){
   o.save();o.scale(1,sx);o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';
   let size=200;o.font='900 '+size+'px "Inter Display", Helvetica, Arial, sans-serif';
   const widest=Math.max(...lines.map(l=>o.measureText(l).width));
-  size=size*(cols*(two?.84:.8))/widest;o.font='900 '+size+'px "Inter Display", Helvetica, Arial, sans-serif';
+  size=size*(cols*(two?.78:.78))/widest;o.font='900 '+size+'px "Inter Display", Helvetica, Arial, sans-serif';
   const lh=size*.92, cy=(rows*(two?.37:.42))/sx;
   lines.forEach((l,i)=>o.fillText(l,cols/2,cy+(i-(lines.length-1)/2)*lh));
   o.restore();
@@ -96,7 +95,8 @@ function build(){
   const nameCount=cells.length;
   cells.forEach(c=>c.col=lerpStops((c.x-left)/Math.max(1,right-left)));
   // the vine grows around the name
-  const L=Math.max(1,left-4),R=Math.min(cols-2,right+4),T=Math.max(2,top-3),B=Math.min(rows-3,bot+2);
+  const pad=Math.max(4,Math.min(9,Math.floor((cols-(right-left))/2)-2));   // room either side so the grapes clear the letters
+  const L=Math.max(1,left-pad),R=Math.min(cols-2,right+pad),T=Math.max(2,top-3),B=Math.min(rows-3,bot+2);
   const wave='~-._.-~',stemC=hex('#7fae45'),leafC=[hex('#b4dc68'),hex('#8fca5a')],grapeC=[hex('#b884f0'),hex('#8a55c9')];
   const path=[];
   for(let x=L;x<=R;x++)path.push([x,T,wave[x%7]]);
@@ -112,7 +112,7 @@ function build(){
       if(w===5&&i>0&&i<4)cells.push({x:x-(w>>1)+i,y:T-2,ch:'%&'[Math.floor(rnd()*2)],col:leafC[1],kind:'v',born:t+.3,dx:0,dy:0,z:0})}
     const bx=x+3;cells.push({x:bx,y:B+1,ch:'%&*'[Math.floor(rnd()*3)],col:leafC[0],kind:'v',born:1.2+t,dx:0,dy:0,z:0});
   }
-  [[L+3,1],[R-3,1]].forEach(([gx])=>{                                   // two bunches of grapes inside the corners
+  [[L+2,1],[R-2,1]].forEach(([gx])=>{                                   // two bunches of grapes inside the corners
     cells.push({x:gx,y:T+1,ch:'|',col:stemC,kind:'v',born:.6,dx:0,dy:0,z:0});
     ['OoO','oOo','O'].forEach((r,i)=>[...r].forEach((c2,j)=>cells.push({x:gx-(r.length>>1)+j,y:T+2+i,ch:c2,col:grapeC[(i+j)%2],kind:'v',born:.75+i*.08,dx:0,dy:0,z:0})));
   });
