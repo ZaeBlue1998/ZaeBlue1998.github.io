@@ -92,8 +92,10 @@ drawToc();route(false);
 // reading nook: chapter books open their first piece; the lamp cord switches the lamp on and off
 var nook=document.getElementById('nook');if(!nook)return;
 var cord=nook.querySelector('.nk-cord');
-function set(on){nook.classList.toggle('on',on);cord.setAttribute('aria-pressed',on);cord.setAttribute('aria-label',on?'Pull the lamp cord to turn the lamp off':'Pull the lamp cord to turn the lamp on');try{localStorage.setItem('zb-lamp',on?'1':'0')}catch(e){}}
-try{if(localStorage.getItem('zb-lamp')==='1')set(true)}catch(e){}
+function set(on){nook.classList.toggle('on',on);cord.setAttribute('aria-pressed',on);cord.setAttribute('aria-label',on?'Pull the lamp cord to turn the lamp off':'Pull the lamp cord to turn the lamp on')}
+// the lamp starts off on every visit, including when you come back with the back button
+try{localStorage.removeItem('zb-lamp')}catch(e){}
+window.addEventListener('pageshow',function(e){if(e.persisted)set(false)});
 cord.addEventListener('click',function(){nook.classList.add('pull');setTimeout(function(){nook.classList.remove('pull')},180);set(!nook.classList.contains('on'))});
 nook.addEventListener('click',function(e){var b=e.target.closest('.nk-book');if(!b)return;
   var sec=document.querySelector('.ch[data-key="'+b.dataset.ch+'"]');if(!sec)return;
