@@ -262,3 +262,6 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .su-wrap:has(.su-cab){overflow-x:auto}
 .su-desk.su-cab{width:max-content;margin:0 auto}
 .su-desk.su-cab{font-size:clamp(6.5px,calc(100cqw / (var(--cols,80) * .602)),20px);color:var(--mute)}
+.su-desk.su-cab{position:relative}
+.cab-door{position:absolute;z-index:2;top:0;left:24ch;pointer-events:none;color:#9aa7b8}
+.cab-door i{font-style:normal;background:var(--bg)}
