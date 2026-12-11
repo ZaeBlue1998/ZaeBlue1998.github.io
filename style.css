@@ -263,5 +263,7 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .su-desk.su-cab{width:max-content;margin:0 auto}
 .su-desk.su-cab{font-size:clamp(6.5px,calc(100cqw / (var(--cols,80) * .602)),20px);color:var(--mute)}
 .su-desk.su-cab{position:relative}
-.cab-door{position:absolute;z-index:2;top:0;left:24ch;pointer-events:none;color:#9aa7b8}
-.cab-door i{font-style:normal;background:var(--bg)}
+.cab-door{position:absolute;z-index:2;top:0;left:24ch;pointer-events:none;touch-action:pan-y;color:#9aa7b8}
+.cab-door i{font-style:normal;background:var(--bg);pointer-events:auto;cursor:grab}
+.cab-door.grab i{cursor:grabbing}
+.cab-door:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
