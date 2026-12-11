@@ -7,43 +7,44 @@
   var C = { m: '#f39abb', b: '#e6e9ee', t: '#b884f0', z: '#b4dc68', j: '#7fa2d6', s: '#e3a33b', k: '#8d939c' };
 
   // one frame is a grid of characters, each with a colour key.
-  // sway moves the head a column left or right; open drops the jaw;
-  // tap lifts the right sneaker; up raises one arm ('l' or 'r') in rock horns.
+  // nod drops the head a row (the headbang) and opens the jaw; tap lifts the right sneaker.
   var W = 21;
-  function frame(sway, open, tap, up) {
+  function frame(nod, tap) {
     var g = [];
     function put(y, x, text, c) {
       while (g.length <= y) g.push([]);
       for (var i = 0; i < text.length; i++) if (text[i] !== ' ') g[y][x + i] = [text[i], c];
     }
-    // head
-    put(0, 6 + sway, '/\\/\\/\\/\\', 'm');
-    put(1, 4 + sway, ".-''''''''-.", 'b');
-    put(2, 3 + sway, '/  .-.  .-.  \\', 'b');
-    put(3, 3 + sway, '|  (_)  (_)  |', 'b');
-    put(4, 3 + sway, '\\     /\\     /', 'b');
-    put(5, 4 + sway, open ? '\\ |_|_|_|_| /' : "\\ |'|'|'|'| /", 'b');
-    put(6, 5 + sway, "'-.____.-'", 'b');
-    // neck and the big tee
-    put(7, 8, '|::|', 'k');
-    put(8, 1, ".------'  '------.", 't');
-    put(9, 0, '/  /   ', 't'); put(9, 7, '~(zb)~', 'z'); put(9, 13, '   \\  \\', 't');
-    put(10, 0, '|__|', 't'); put(10, 16, '|__|', 't');
-    put(11, 4, '|          |', 't');
-    put(12, 4, '|          |', 't');
-    put(13, 4, '|__________|', 't');
-    // arms: bones hanging from the sleeves, or one thrown up in rock horns
-    if (up !== 'l') { put(11, 1, '||', 'b'); put(12, 1, '||', 'b'); put(13, 1, "''", 'b'); }
-    if (up !== 'r') { put(11, 17, '||', 'b'); put(12, 17, '||', 'b'); put(13, 17, "''", 'b'); }
-    if (up === 'r') { put(1, 17, '\\m/', 'b'); for (var y = 2; y < 8; y++) put(y, 18, '|', 'b'); }
-    if (up === 'l') { put(1, 0, '\\m/', 'b'); for (var y = 2; y < 8; y++) put(y, 1, '|', 'b'); }
+    var d = nod ? 1 : 0;
+    // mohawk: single spikes in a line down the middle of the skull, the back ones peeking over the front
+    put(0 + d, 10, '^', 'm');
+    put(1 + d, 9, '/|\\', 'm');
+    put(2 + d, 9, '/|\\', 'm');
+    // skull
+    put(3 + d, 4, ".-''''''''-.", 'b');
+    put(4 + d, 3, '/  .-.  .-.  \\', 'b');
+    put(5 + d, 3, '|  (_)  (_)  |', 'b');
+    put(6 + d, 3, '\\     /\\     /', 'b');
+    put(7 + d, 4, nod ? '\\ |_|_|_|_| /' : "\\ |'|'|'|'| /", 'b');
+    put(8 + d, 5, "'-.____.-'", 'b');
+    // neck (hidden behind the jaw when he nods) and the big tee
+    if (!nod) put(9, 8, '|::|', 'k');
+    put(10, 1, ".------'  '------.", 't');
+    put(11, 0, '/  /   ', 't'); put(11, 7, '~(zb)~', 'z'); put(11, 13, '   \\  \\', 't');
+    put(12, 0, '|__|', 't'); put(12, 16, '|__|', 't');
+    put(13, 4, '|          |', 't');
+    put(14, 4, '|          |', 't');
+    put(15, 4, '|__________|', 't');
+    // left arm hangs; right arm stays up in rock horns
+    put(13, 1, '||', 'b'); put(14, 1, '||', 'b'); put(15, 1, "''", 'b');
+    put(2, 17, '\\m/', 'b'); for (var y = 3; y < 10; y++) put(y, 18, '|', 'b');
     // jorts, legs, high-tops
-    put(14, 4, '|    ||    |', 'j');
-    put(15, 4, '|~~~~||~~~~|', 'j');
-    put(16, 6, '||    ||', 'b');
-    if (tap) { put(17, 5, '_||_', 's'); put(17, 11, '(___#)', 's'); put(18, 3, '(#___)', 's'); }
-    else { put(17, 5, '_||_  _||_', 's'); put(18, 3, '(#___)  (___#)', 's'); }
-    while (g.length < 19) g.push([]);
+    put(16, 4, '|    ||    |', 'j');
+    put(17, 4, '|~~~~||~~~~|', 'j');
+    put(18, 6, '||    ||', 'b');
+    if (tap) { put(19, 5, '_||_', 's'); put(19, 11, '(___#)', 's'); put(20, 3, '(#___)', 's'); }
+    else { put(19, 5, '_||_  _||_', 's'); put(20, 3, '(#___)  (___#)', 's'); }
+    while (g.length < 21) g.push([]);
     return g;
   }
 
@@ -60,9 +61,8 @@
     }).join('\n');
   }
 
-  // a four-beat loop: head sways left, centre, right, centre; the arm on the far side
-  // throws up horns, and the jaw drops and the foot taps on the off-beats
-  var beats = [frame(-1, false, false, 'r'), frame(0, true, true, null), frame(1, false, false, 'l'), frame(0, true, true, null)];
+  // headbanging: up, down, up, down, with the foot tapping on every nod
+  var beats = [frame(false, false), frame(true, true)];
 
   var css = '.punk{position:fixed;right:clamp(14px,4vw,56px);bottom:44px;z-index:1;pointer-events:none;font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;font-size:13px;line-height:1.1}' +
     '.punk pre{margin:0;font:inherit;white-space:pre;width:21ch}' +
@@ -80,8 +80,8 @@
   pre.innerHTML = html(beats[0]);
   box.appendChild(pre);
   // notes around his head: [glyph, left in ch, top in em, colour, drift, delay]
-  [['♪', 1, 1.2, '#d6b26a', '-14px', 0], ['♫', 18, 0.4, '#b4dc68', '12px', .6], ['♬', 0, 4.2, '#7fa2d6', '-10px', 1.2],
-   ['♩', 19, 3.6, '#f39abb', '14px', 1.8], ['♪', 10, -1.6, '#b884f0', '4px', .9]].forEach(function (n) {
+  [['♪', 1, 2.2, '#d6b26a', '-14px', 0], ['♫', 20, 0.2, '#b4dc68', '12px', .6], ['♬', 0, 5.2, '#7fa2d6', '-10px', 1.2],
+   ['♩', 21, 4.6, '#f39abb', '14px', 1.8], ['♪', 13, -0.8, '#b884f0', '4px', .9]].forEach(function (n) {
     var s = document.createElement('span');
     s.className = 'nt'; s.textContent = n[0];
     s.style.cssText = 'left:' + n[1] + 'ch;top:' + n[2] + 'em;color:' + n[3] + ';--dx:' + n[4] + ';animation-delay:' + n[5] + 's,' + (n[5] / 3).toFixed(2) + 's';
@@ -112,5 +112,5 @@
 
   if (still) return;
   var i = 0;
-  setInterval(function () { i = (i + 1) % beats.length; pre.innerHTML = html(beats[i]); }, 300);
+  setInterval(function () { i = (i + 1) % beats.length; pre.innerHTML = html(beats[i]); }, 260);
 })();
