@@ -52,3 +52,8 @@
 @media(prefers-reduced-motion:reduce){.pc{transition:none}.strip{scroll-behavior:auto}}
 
 .photo-page{margin-top:0}
+/* section titles sit centred inside their text-art frames */
+.studio>.sec-h,.photo-page>.sec-h{justify-content:center;text-align:center}
+.series-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px}
+/* the "Fine art" label is kept for screen readers only */
+.fa-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}

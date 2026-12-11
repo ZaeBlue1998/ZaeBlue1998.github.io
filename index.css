@@ -65,3 +65,6 @@ body.ix-page header.site{background:color-mix(in srgb,var(--room) 86%,transparen
   .ix-sub{display:none}
 }
 @media (prefers-reduced-motion:reduce){body.ix-page,.ix-name,.ix-info,.ix-float{transition:none}}
+/* the page title matches Traditional art and Photography: big, centred in its frame */
+.ix-h{font-weight:900;font-size:clamp(34px,4.4vw,72px);line-height:.98;letter-spacing:-.04em;color:var(--ink);text-align:center;margin:clamp(10px,1.4vw,18px) 0}
+.ta-band2+.ix-filter{margin-top:clamp(18px,2.6vw,32px)}
