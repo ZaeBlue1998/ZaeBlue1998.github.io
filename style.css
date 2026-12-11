@@ -259,5 +259,6 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .su-list a,.su-list .pl-m{font-size:16px;color:var(--ink)}
 .su-list a:hover,.su-list li.lit a{color:var(--c)}
 .su-list li.lit .pl-n{text-decoration:underline}
-.su-wrap:has(.su-cab){display:flex;justify-content:center}
-.su-desk.su-cab{font-size:min(calc(100cqw / 34),20px);color:var(--mute)}
+.su-wrap:has(.su-cab){overflow-x:auto}
+.su-desk.su-cab{width:max-content;margin:0 auto}
+.su-desk.su-cab{font-size:clamp(6.5px,calc(100cqw / (var(--cols,80) * .602)),20px);color:var(--mute)}
