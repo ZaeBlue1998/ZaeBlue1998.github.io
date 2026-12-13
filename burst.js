@@ -2,6 +2,8 @@
    coloured glyphs out in a ring from the click point. The next page picks the
    same burst up mid-flight while it loads, so the two pages feel connected. */
 (function () {
+  // any page counts as being on the site: the home page intro then waits for the next fresh visit
+  try { sessionStorage.setItem('zb-seen', '1'); } catch (e) {}
   var STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var COLORS = ['#b9cdea', '#d6b26a', '#e3a33b', '#7fa2d6', '#b884f0', '#b4dc68'];
   var NOISE = '#%@*+=~-:;oO&$[]{}()<>/\\|';

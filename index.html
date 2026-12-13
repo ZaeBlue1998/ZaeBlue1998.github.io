@@ -37,7 +37,7 @@ html.intro .logo,html.intro .doors,html.intro .ticker{opacity:0;pointer-events:n
 .skip:hover,.skip:focus-visible{color:#e6e9ee;border-color:#5d6f8a;outline:none}
 @keyframes skipin{to{opacity:1}}
 </style>
-<script>try{if((!localStorage.getItem('zb-intro')||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script><meta property="og:image" content="https://zaeblue1998.github.io/og/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Zae Blue: graphic design, traditional art, photography and writing, crafted by hand."><meta property="og:url" content="https://zaeblue1998.github.io/"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/index.jpg">
+<script>try{if((!sessionStorage.getItem('zb-seen')||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script><meta property="og:image" content="https://zaeblue1998.github.io/og/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Zae Blue: graphic design, traditional art, photography and writing, crafted by hand."><meta property="og:url" content="https://zaeblue1998.github.io/"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/index.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="The Vineyard — Zae Blue" href="/feed.xml">
 <script data-goatcounter="https://zaeblue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -162,7 +162,7 @@ const INTRO = document.documentElement.classList.contains('intro');
 let introOn = false;
 function runIntro() {
   introOn = true;
-  try { localStorage.setItem('zb-intro', '1'); } catch (e) {}
+  try { sessionStorage.setItem('zb-seen', '1'); } catch (e) {}
   const BG = [12, 13, 15], TAU = Math.PI * 2;
   const name = cells.filter(c => c.kind === 'n');
   let left = 1e9, right = -1e9, top = 1e9, bot = -1e9;
@@ -409,6 +409,7 @@ function runIntro() {
 }
 
 let introStarted=false;
+try{sessionStorage.setItem('zb-seen','1')}catch(e){}
 function start(){cancelAnimationFrame(raf);build();if(INTRO&&!introStarted){introStarted=true;runIntro();return}t0=performance.now();raf=requestAnimationFrame(frame)}
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
 addEventListener('pointerleave',()=>{mx=my=-1e4});
@@ -423,5 +424,5 @@ document.querySelectorAll('nav a').forEach(a=>{
 (document.fonts&&document.fonts.load?document.fonts.load('900 100px "Inter Display"'):Promise.resolve()).then(start,start);
 }
 </script>
-<script src="/burst.js?v=1" defer></script>
+<script src="/burst.js?v=2" defer></script>
 </body></html>
