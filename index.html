@@ -38,7 +38,7 @@ html.intro .logo,html.intro .doors,html.intro .ticker{opacity:0;pointer-events:n
 @keyframes skipin{to{opacity:1}}
 @media(max-width:700px){nav a{font-size:16px;display:inline-flex;align-items:center;min-height:44px;padding:0 10px}}
 </style>
-<script>try{if((!sessionStorage.getItem('zb-seen')||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script><meta property="og:image" content="https://zaeblue1998.github.io/og/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Zae Blue: graphic design, traditional art, photography and writing, crafted by hand."><meta property="og:url" content="https://zaeblue1998.github.io/"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/index.jpg">
+<script>try{var zs=+(sessionStorage.getItem('zb-seen')||0);if((!zs||Date.now()-zs>18e5||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script><meta property="og:image" content="https://zaeblue1998.github.io/og/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Zae Blue: graphic design, traditional art, photography and writing, crafted by hand."><meta property="og:url" content="https://zaeblue1998.github.io/"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/index.jpg">
 <link rel="canonical" href="https://zaeblue1998.github.io/"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zaeblue1998.github.io/#site", "url": "https://zaeblue1998.github.io/", "name": "Zae Blue", "description": "Zae Blue: graphic design, traditional art, photography and writing, crafted by hand.", "publisher": {"@id": "https://zaeblue1998.github.io/#zae"}}, {"@type": "Person", "@id": "https://zaeblue1998.github.io/#zae", "name": "Zae Blue", "url": "https://zaeblue1998.github.io/", "jobTitle": "Graphic designer", "description": "Graphic designer and artist working in branding, posters, illustration, traditional art and photography.", "knowsAbout": ["Graphic design", "Branding", "Poster design", "Typography", "Illustration", "Photography", "Drawing"], "image": "https://zaeblue1998.github.io/apple-touch-icon.png", "sameAs": ["https://www.instagram.com/marc_the_sharke/", "https://open.spotify.com/user/31q2kbuupxce6vijjwdew4v3idg4"]}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="The Vineyard — Zae Blue" href="/feed.xml">
@@ -162,7 +162,7 @@ const INTRO = document.documentElement.classList.contains('intro');
 let introOn = false;
 function runIntro() {
   introOn = true;
-  try { sessionStorage.setItem('zb-seen', '1'); } catch (e) {}
+  try { sessionStorage.setItem('zb-seen', String(Date.now())); } catch (e) {}
   const BG = [12, 13, 15], TAU = Math.PI * 2;
   const name = cells.filter(c => c.kind === 'n');
   let left = 1e9, right = -1e9, top = 1e9, bot = -1e9;
@@ -402,14 +402,14 @@ function runIntro() {
   skipBtn.className = 'skip'; skipBtn.type = 'button'; skipBtn.textContent = 'skip intro';
   skipBtn.addEventListener('click', e => { e.stopPropagation(); finish(true); });
   document.body.appendChild(skipBtn);
-  addEventListener('resize', () => { if (introOn) finish(true); });
+  const iw0 = innerWidth; addEventListener('resize', () => { if (introOn && Math.abs(innerWidth - iw0) > 40) finish(true); });
   ctx.fillStyle = 'rgb(12,13,15)'; ctx.fillRect(0, 0, W, H);
   raf = requestAnimationFrame(step);
   return finish;
 }
 
 let introStarted=false;
-try{sessionStorage.setItem('zb-seen','1')}catch(e){}
+try{sessionStorage.setItem('zb-seen',String(Date.now()))}catch(e){}
 function start(){cancelAnimationFrame(raf);build();if(INTRO&&!introStarted){introStarted=true;runIntro();return}t0=performance.now();raf=requestAnimationFrame(frame)}
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
 addEventListener('pointerleave',()=>{mx=my=-1e4});

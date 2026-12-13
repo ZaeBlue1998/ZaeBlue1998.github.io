@@ -11,6 +11,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains
 addEventListener('pageshow',function(){set(false)});
 matchMedia('(min-width:701px)').addEventListener('change',function(e){if(e.matches)set(false)});
 })();
+// browsing any page keeps the visit going, so the landing intro doesn't replay mid-visit
+try{if(sessionStorage.getItem('zb-seen'))sessionStorage.setItem('zb-seen',String(Date.now()))}catch(e){}
 // phone helpers
 (function(){
 if(!matchMedia('(max-width:700px)').matches)return;

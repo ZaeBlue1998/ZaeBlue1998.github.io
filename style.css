@@ -384,7 +384,7 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
   .nav-toggle .nt-b{color:#5d6f8a}
   .nav-toggle:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
   html.menu-open,html.menu-open body{overflow:hidden}
-  header.site.open{position:fixed;inset:0;z-index:60;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;overscroll-behavior:contain;background:#0c0d0f;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+  header.site.open{position:fixed;inset:0;z-index:60;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;overscroll-behavior:contain;background:rgba(12,13,15,.95)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0}
   header.site.open>nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding:18px 0 40px}
   header.site.open nav a{font-size:inherit;letter-spacing:0;text-transform:none;border:0}
   /* a section: its name big, in its landing-page colour, then its pages */
