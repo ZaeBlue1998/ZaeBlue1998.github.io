@@ -27,17 +27,18 @@ nav a:hover::before,nav a:hover::after,nav a:focus-visible::before,nav a:focus-v
 @keyframes slide{to{transform:translateX(-50%)}}
 .hint{position:fixed;right:clamp(18px,4vw,56px);top:24px;font-size:12px;color:#4a505a;z-index:2}
 @media(max-width:640px){.hint{display:none}nav a{padding:7px 6px}}
-@media(prefers-reduced-motion:reduce){.lrc-track{animation:none}.lrc-view{overflow-x:auto}.lrc-card[aria-hidden]{display:none}}
+
 html.intro .logo,html.intro .doors,html.intro .lrc{opacity:0;pointer-events:none}
 .logo,.doors,.lrc{transition:opacity .7s ease}
 /* recently added: the newest work rolling along the foot of the page */
 .lrc{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:10px 0 14px;background:linear-gradient(rgba(12,13,15,0),rgba(12,13,15,.85) 30%)}
 .lrc h2{font:12px var(--mono);color:#5d6f8a;font-weight:400;text-align:center;margin:0 0 8px}
 .lrc h2 b{font-weight:400;color:#c9d0da}
-.lrc-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.lrc-track{display:flex;gap:10px;width:max-content;animation:lrc 80s linear infinite}
-.lrc-view:hover .lrc-track,.lrc-view:focus-within .lrc-track{animation-play-state:paused}
-@keyframes lrc{to{transform:translateX(calc(-50% - 5px))}}
+.lrc-view{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.lrc-view::-webkit-scrollbar{display:none}
+.lrc-view.drag{cursor:grabbing}
+.lrc-view.drag a{pointer-events:none}
+.lrc-track{display:flex;gap:10px;width:max-content}
 .lrc-card{--c:#c9d0da;flex:none;width:236px;display:flex;align-items:center;gap:10px;padding:6px;text-decoration:none;color:var(--ink);border:1px solid #1d2026;border-radius:2px;background:rgba(20,23,27,.7);transition:border-color .2s,background .2s}
 .lrc-card:hover,.lrc-card:focus-visible{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#14171b);outline:none}
 .lrc-img{flex:none;width:52px;height:52px;overflow:hidden;background:#14171b;display:flex;align-items:center;justify-content:center;font:11px/1.1 var(--mono);color:var(--c);white-space:pre;text-align:center}
@@ -441,4 +442,33 @@ document.querySelectorAll('nav a').forEach(a=>{
 }
 </script>
 <script src="/burst.js?v=2" defer></script>
+<script>
+// recently added: rolls on its own, and you can swipe, drag or scroll it to catch a card that went by
+(function(){
+const v=document.querySelector('.lrc-view');if(!v)return;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const half=()=>v.querySelector('.lrc-track').scrollWidth/2;
+let pos=0,last=performance.now(),hold=0,hover=false,down=null,moved=false;
+function wrap(){const h=half();if(v.scrollLeft>=h)v.scrollLeft-=h;else if(v.scrollLeft<=0)v.scrollLeft+=h;pos=v.scrollLeft}
+function rest(ms){hold=performance.now()+ms}
+requestAnimationFrame(()=>{v.scrollLeft=half();pos=v.scrollLeft});
+v.addEventListener('scroll',wrap,{passive:true});
+v.addEventListener('mouseenter',()=>hover=true);v.addEventListener('mouseleave',()=>{hover=false;rest(800)});
+v.addEventListener('focusin',()=>rest(4000));
+v.addEventListener('touchstart',()=>rest(1e9),{passive:true});
+v.addEventListener('touchend',()=>rest(2500),{passive:true});
+// an up-and-down mouse wheel moves the strip sideways (the page itself doesn't scroll)
+v.addEventListener('wheel',e=>{rest(2500);if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){v.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+// drag with the mouse
+v.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down={x:e.clientX,l:v.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>4){moved=true;v.classList.add('drag')}v.scrollLeft=down.l-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=null;setTimeout(()=>v.classList.remove('drag'),0);rest(2500)});
+v.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+function tick(now){const dt=Math.min(50,now-last);last=now;
+  if(!calm&&!hover&&!down&&now>hold&&!document.documentElement.classList.contains('intro')){pos+=dt*.045;v.scrollLeft=pos;if(Math.abs(v.scrollLeft-pos)>2)pos=v.scrollLeft}
+  else pos=v.scrollLeft;
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+})();
+</script>
 </body></html>
