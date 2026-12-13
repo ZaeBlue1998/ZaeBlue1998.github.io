@@ -428,3 +428,19 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .share-btn:hover .nt-b,.share-btn:focus-visible .nt-b{color:currentColor}
 .share-btn:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
 .share-ok{min-height:1.3em;font:13px "Cascadia Mono",Consolas,Menlo,monospace;color:#8fca5a}
+
+/* "great design is great art" ticker: a full-width band between sections, in three sizes */
+body{overflow-x:clip}
+.tick{width:100vw;margin:clamp(40px,6vw,80px) calc(50% - 50vw);overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--tp,14px) 0;pointer-events:none;user-select:none}
+.tick-run{display:inline-flex;animation:tick var(--td,60s) linear infinite}
+.tick-rev .tick-run{animation-direction:reverse}
+.tick b{font-weight:inherit;color:var(--tb,#c9d0da)}
+.tick i{font-style:normal;color:var(--ti,#5d6f8a)}
+.tick-s{font:14px "Cascadia Mono",Consolas,Menlo,monospace;--td:60s}
+.tick-m{font:900 clamp(30px,4.4vw,60px)/1 "Inter Display",var(--f);letter-spacing:-.035em;--tp:18px;--td:70s}
+.tick-m i,.tick-l i{font:clamp(14px,1.6vw,22px) "Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:0;vertical-align:middle;padding:0 .6em}
+.tick-l{font:900 clamp(48px,8vw,124px)/.95 "Inter Display",var(--f);letter-spacing:-.045em;--tp:22px;--td:80s}
+.tick-l b{color:transparent;-webkit-text-stroke:1.2px #c9d0da}
+.tick-l b:nth-of-type(2n){color:#c9d0da;-webkit-text-stroke:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tick-run{animation:none}}
