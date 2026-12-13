@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0c0d0f"/>
+  <path d="M10 16c4-5 8 5 12 0s8-5 12 0 8 5 12 0 6-4 8-1" fill="none" stroke="#5d6f8a" stroke-width="3" stroke-linecap="round"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="24" font-weight="700" letter-spacing="-1"><tspan fill="#8fa6c8">(</tspan><tspan fill="#e6e9ee">zb</tspan><tspan fill="#8fa6c8">)</tspan></text>
+  <path d="M10 53c4-5 8 5 12 0s8-5 12 0 8 5 12 0 6-4 8-1" fill="none" stroke="#5d6f8a" stroke-width="3" stroke-linecap="round"/>
+</svg>

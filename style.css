@@ -233,7 +233,7 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 
 /* Contact: each link sits in its own text-art frame with a small text-art icon */
 .words{gap:clamp(18px,2.6vw,36px)}
-.words a.w-cv,.words a.w-ig,.words a.w-sp{display:inline-flex;align-items:center;gap:.22em;font-size:clamp(44px,11vw,168px);padding:.1em .28em .16em;border:15px solid transparent;border-image-slice:16;border-image-width:15px;border-image-repeat:round}
+.words a.w-cv,.words a.w-ig,.words a.w-sp,.words a.w-pr{display:inline-flex;align-items:center;gap:.22em;font-size:clamp(44px,11vw,168px);padding:.1em .28em .16em;border:15px solid transparent;border-image-slice:16;border-image-width:15px;border-image-repeat:round}
 .w-icon{text-align:left;font-size:.12em;line-height:1.12;color:currentColor;font-weight:400;letter-spacing:0;text-transform:none}
 .w-txt{display:inline-block}
 .words a.w-cv{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%235a7bff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%235a7bff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%235a7bff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%235a7bff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%2B%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%233355ff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E--%3C/text%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%233355ff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E--%3C/text%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%233355ff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C/text%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%233355ff%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C/text%3E%3C/svg%3E")}
@@ -267,3 +267,39 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .cab-door i{font-style:normal;background:var(--bg);pointer-events:auto;cursor:grab}
 .cab-door.grab i{cursor:grabbing}
 .cab-door:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
+/* portfolio: six selected projects */
+.pf{max-width:1180px;width:100%;margin:0 auto;padding:clamp(24px,4vw,56px) var(--pad) 0}
+.pf-h{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(34px,4.4vw,72px);line-height:.98;letter-spacing:-.04em;text-align:center;margin:clamp(10px,1.4vw,18px) 0}
+.pf-list{display:flex;flex-direction:column;gap:clamp(64px,9vw,130px);margin:clamp(40px,6vw,80px) 0 0}
+.pf-item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pf-item.flip .pf-img{order:2}
+.pf-img{display:block;background:#14171b;border:1px solid var(--line)}
+.pf-img img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;transition:transform .5s}
+.pf-img:hover img{transform:scale(1.015)}
+.pf-cat{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;color:var(--mute);margin:0 0 10px}
+.pf-txt h2{text-transform:none;font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(34px,4.6vw,66px);line-height:.98;letter-spacing:-.04em;margin:0 0 14px}
+.pf-txt h2 a{color:inherit;text-decoration:none}
+.pf-sub{font-size:18px;color:var(--ink);margin:0 0 4px}.pf-sub span{display:block;color:var(--mute);font-size:16px;margin-top:4px}
+.pf-n{color:var(--mute);font-size:15px;margin:0 0 22px}
+.pf-go,.pf-cta a{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid #39404a;border-radius:3px;padding:10px 16px;display:inline-block;transition:border-color .2s,background .2s}
+.pf-go:hover,.pf-cta a:hover{border-color:#b9cdea;background:#14171b}
+.pf-cta{text-align:center;border-top:1px solid var(--line);margin:clamp(72px,10vw,140px) 0 0;padding:clamp(40px,6vw,72px) 0}
+.pf-cta h2{text-transform:none;font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.035em;margin:0 0 10px}
+.pf-cta p{color:var(--mute);margin:0 0 22px}
+@media(max-width:760px){.pf-item{grid-template-columns:1fr}.pf-item.flip .pf-img{order:0}}
+
+.words a.w-pr{border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%3E%3Ctext%20x%3D%228%22%20y%3D%228%22%20fill%3D%22%23f0c27a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C%2Ftext%3E%3Ctext%20x%3D%2240%22%20y%3D%228%22%20fill%3D%22%23f0c27a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%2240%22%20fill%3D%22%23f0c27a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C%2Ftext%3E%3Ctext%20x%3D%2240%22%20y%3D%2240%22%20fill%3D%22%23f0c27a%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3Eo%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%228%22%20fill%3D%22%23e3a33b%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3D%3D%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%2240%22%20fill%3D%22%23e3a33b%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%3D%3D%3C%2Ftext%3E%3Ctext%20x%3D%228%22%20y%3D%2224%22%20fill%3D%22%23e3a33b%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C%2Ftext%3E%3Ctext%20x%3D%2240%22%20y%3D%2224%22%20fill%3D%22%23e3a33b%22%20font-family%3D%22Consolas%2CMenlo%2CDejaVu%20Sans%20Mono%2Cmonospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%3E%7C%3C%2Ftext%3E%3C%2Fsvg%3E")}
+/* prints: posters and photo series, made to order */
+.pr{width:100%;padding:clamp(28px,5vw,72px) var(--pad) 0}
+.pr-h{font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(34px,4.4vw,72px);line-height:.98;letter-spacing:-.04em;text-align:center;margin:clamp(10px,1.4vw,18px) 0}
+.pr-sec{margin:clamp(40px,6vw,72px) 0 0}
+.pr-sec h2{text-transform:none;font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.035em;line-height:1;margin:0 0 clamp(16px,2vw,24px)}
+.pr-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(22px,3vw,40px) clamp(16px,2vw,28px)}
+.pr-card h3{font-size:17px;font-weight:600;margin:12px 0 3px}
+.pr-card p{color:var(--mute);font-size:14px;margin:0 0 10px}
+.pr-img{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#14171b;border:1px solid var(--line);overflow:hidden}
+.pr-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.pr-img:hover img{transform:scale(1.03)}
+.pr-ask{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;color:#f0c27a;text-decoration:none;border-bottom:1px solid color-mix(in srgb,#f0c27a 40%,transparent)}
+.pr-ask:hover{border-color:#f0c27a}
+.pr-note{color:var(--mute);text-align:center;margin:clamp(48px,7vw,90px) 0 clamp(20px,3vw,40px)}

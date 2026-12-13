@@ -132,3 +132,4 @@ body.vy footer.site{background:var(--bg);margin-top:0}
 .vy-news-form button:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 .vy-news-txt{min-width:0}
 @media(max-width:620px){.vy-news{grid-template-columns:minmax(0,1fr)}.vy-env{font-size:12px}}
+.vy-news p a{color:var(--leaf);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--leaf) 45%,transparent)}.vy-news p a:hover{text-decoration-color:var(--leaf)}
