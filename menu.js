@@ -28,3 +28,14 @@ document.querySelectorAll('.cw-intro').forEach(function(p){
   p.after(b);
 });
 })();
+// share button on projects, artworks and posts: the phone's share sheet, or copy the link
+document.querySelectorAll('.share-btn').forEach(function(b){
+  var ok=b.parentNode.querySelector('.share-ok');
+  b.addEventListener('click',function(){
+    var c=document.querySelector('link[rel=canonical]'),url=c?c.href:location.href.split('#')[0],title=document.title;
+    if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+    var done=function(){ok.textContent='Link copied';clearTimeout(b._t);b._t=setTimeout(function(){ok.textContent=''},2500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link:',url)});
+    else prompt('Copy this link:',url);
+  });
+});

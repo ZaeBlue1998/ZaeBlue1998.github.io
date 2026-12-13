@@ -420,3 +420,11 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
   .su-wrap.swipe::after{content:"\2190  swipe  \2192";position:sticky;left:0;display:block;width:calc(100vw - 2 * var(--pad));text-align:center;font:12px "Cascadia Mono",Consolas,Menlo,monospace;color:#4a505a;margin-top:10px}
   .more-btn{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 18px;padding:0;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 }
+
+/* share button on projects, artworks and posts */
+.share{display:flex;flex-direction:column;align-items:center;gap:2px;margin:clamp(30px,4vw,48px) 0 clamp(10px,2vw,18px)}
+.share-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;background:none;border:0;color:var(--ink,#e6e9ee);font:14px "Cascadia Mono",Consolas,Menlo,monospace;cursor:pointer;transition:color .2s}
+.share-btn .nt-b{color:#5d6f8a;transition:color .2s}
+.share-btn:hover .nt-b,.share-btn:focus-visible .nt-b{color:currentColor}
+.share-btn:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
+.share-ok{min-height:1.3em;font:13px "Cascadia Mono",Consolas,Menlo,monospace;color:#8fca5a}
