@@ -67,7 +67,7 @@ function lockPanel(){
   if(unlocked)return '<p class="lk-done">The poems are unlocked for this visit. <button type="button" class="lk-relock">Lock them again</button></p>';
   return '<form class="lk" id="lk" autocomplete="off">'+
     '<div class="lk-art" aria-hidden="true"><pre class="lk-key">\n\n\n\n\n(O)=-=-=m</pre><pre class="lk-pad"><span class="lk-sh">'+LOCK_ART.slice(0,3).join('\n')+'</span>\n'+LOCK_ART.slice(3).join('\n')+'</pre></div>'+
-    '<div class="lk-f"><p class="lk-h">The poems are locked</p><p class="lk-p">Enter the password to read Mom, Dad and Love.</p>'+
+    '<div class="lk-f"><p class="lk-h">The poems are locked</p><p class="lk-p">Enter the password to read “Love and Other Sins.”</p>'+
     '<div class="lk-row"><label class="sr" for="lkpw">Password</label><input id="lkpw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Password">'+
     '<button type="submit">Unlock</button></div><p class="lk-err" id="lkerr" role="alert"></p></div></form>';
 }
