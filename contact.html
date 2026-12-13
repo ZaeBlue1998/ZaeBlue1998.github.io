@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact — Zae Blue</title><meta name="description" content="Zae Blue — graphic design portfolio">
+<title>Contact — Zae Blue</title><meta name="description" content="Contact Zae Blue for graphic design, illustration and photography commissions, prints of posters and photographs, or to see the portfolio.">
 <meta property="og:title" content="Contact — Zae Blue"><meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=15"><style>
+<link rel="stylesheet" href="style.css?v=16"><style>
 .words{display:flex;flex-direction:column;align-items:center;gap:0;padding:clamp(20px,4vw,56px) var(--pad) 0;text-align:center}
 .words a{font-weight:800;font-size:clamp(60px,15vw,230px);line-height:.92;letter-spacing:-.03em;text-transform:lowercase;transition:transform .35s,filter .35s}
 .words a:hover,.words a:focus-visible{transform:scale(1.03);filter:brightness(1.18);outline:none}
@@ -26,7 +26,8 @@
 .hp{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){.words a{transition:none}}
 </style>
-<link rel="stylesheet" href="cursor.css"><meta property="og:image" content="https://zaeblue1998.github.io/og/contact.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Zae Blue — graphic design portfolio"><meta property="og:url" content="https://zaeblue1998.github.io/contact.html"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/contact.jpg">
+<link rel="stylesheet" href="cursor.css"><meta property="og:image" content="https://zaeblue1998.github.io/og/contact.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="Contact Zae Blue for graphic design, illustration and photography commissions, prints of posters and photographs, or to see the portfolio."><meta property="og:url" content="https://zaeblue1998.github.io/contact.html"><meta property="og:site_name" content="Zae Blue"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://zaeblue1998.github.io/og/contact.jpg">
+<link rel="canonical" href="https://zaeblue1998.github.io/contact.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="The Vineyard — Zae Blue" href="/feed.xml">
 <script data-goatcounter="https://zaeblue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -76,17 +77,31 @@
 </main>
 <script>
 (function(){var q=new URLSearchParams(location.search).get("print");if(q){var t=document.getElementById("t"),m=document.getElementById("m");t.value="A print";m.value="Hi Zae, I'd like a print of \u201c"+q.slice(0,120)+"\u201d. Could you send me the sizes you offer and a quote?";}})();
-(function(){var TO="Demarcom116@gmail.com",f=document.getElementById("interest"),st=document.getElementById("status");
+(function(){var TO="Demarcom116@gmail.com",f=document.getElementById("interest"),st=document.getElementById("status"),btn=f.querySelector("button[type=submit]");
+// Messages go straight to Zae's inbox through Formspree once FORM is set to the form's ID (formspree.io/f/<ID>).
+// Until then, or if sending fails, the form falls back to opening the visitor's email app.
+var FORM="mgaykkrb";
+if(FORM)btn.textContent="Send message";
 function g(i){return document.getElementById(i).value.trim()}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mailApp(subj,body,lead){
+st.innerHTML=lead+' If nothing opens, email me at <a href="mailto:'+TO+'">'+TO+'</a> <button type="button" id="cp">Copy address</button>';
+document.getElementById("cp").onclick=function(){var b=this;function ok(){b.textContent="Copied"}
+if(navigator.clipboard)navigator.clipboard.writeText(TO).then(ok,function(){});else{var t=document.createElement("textarea");t.value=TO;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(x){}t.remove()}};
+window.location.href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)}
 f.addEventListener("submit",function(ev){ev.preventDefault();
 if(g("hp"))return;
 if(!g("n")||!/^\S+@\S+\.\S+$/.test(g("e"))||!g("m")){st.textContent="Please add your name, a valid email and a short message.";return}
 var subj="Interest: "+g("t")+" ("+g("n")+")";
 var body="Hi Zae,\n\n"+g("m")+"\n\n"+"Interested in: "+g("t")+"\nName: "+g("n")+"\nReply to: "+g("e");
-st.innerHTML='Opening your email app\u2026 If nothing opens, email me at <a href="mailto:'+TO+'">'+TO+'</a> <button type="button" id="cp">Copy address</button>';
-document.getElementById("cp").onclick=function(){var b=this;function ok(){b.textContent="Copied"}
-if(navigator.clipboard)navigator.clipboard.writeText(TO).then(ok,function(){});else{var t=document.createElement("textarea");t.value=TO;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(x){}t.remove()}};
-window.location.href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body)})})();
+if(!FORM){mailApp(subj,body,"Opening your email app…");return}
+btn.disabled=true;btn.textContent="Sending…";st.textContent="";
+fetch("https://formspree.io/f/"+FORM,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+body:JSON.stringify({name:g("n"),email:g("e"),interest:g("t"),message:g("m"),_subject:subj,_gotcha:g("hp")})})
+.then(function(r){if(!r.ok)throw new Error(r.status);
+st.innerHTML="Thanks, "+esc(g("n").split(" ")[0])+"! Your message is on its way. I'll get back to you at "+esc(g("e"))+".";
+f.reset();btn.textContent="Sent";setTimeout(function(){btn.disabled=false;btn.textContent="Send message"},4000)})
+.catch(function(){btn.disabled=false;btn.textContent="Send message";mailApp(subj,body,"That didn’t go through, so I’m opening your email app instead.")})})})();
 </script>
 <footer class="site"><a href="mailto:Demarcom116@gmail.com">Demarcom116@gmail.com</a><p class="ta-signoff" aria-hidden="true"><span class="ta-s1">~-._.-~</span> <span class="ta-s2">(</span><span class="ta-s3">zb</span><span class="ta-s2">)</span> <span class="ta-s4">crafted by hand</span> <span class="ta-s1">~-._.-~</span></p><span>© <span id="yr">2026</span> Zae Blue</span></footer>
 <script src="site.js"></script>

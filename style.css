@@ -303,3 +303,13 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .pr-ask{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;color:#f0c27a;text-decoration:none;border-bottom:1px solid color-mix(in srgb,#f0c27a 40%,transparent)}
 .pr-ask:hover{border-color:#f0c27a}
 .pr-note{color:var(--mute);text-align:center;margin:clamp(48px,7vw,90px) 0 clamp(20px,3vw,40px)}
+/* previous / next project links */
+.pn-proj{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px 24px;margin:clamp(56px,8vw,110px) var(--pad) 0;padding:clamp(22px,3vw,34px) 0 clamp(8px,2vw,24px);border-top:1px solid var(--line)}
+.pn-proj a{text-decoration:none;color:var(--ink)}
+.pn-proj .pp-next{text-align:right}
+.pn-proj .pp-k{display:block;font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;color:var(--mute);margin-bottom:6px;transition:color .2s}
+.pn-proj .pp-t{display:block;font-family:"Inter Display",var(--f);font-weight:900;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05}
+.pn-proj .pp-all{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;color:var(--mute);border:1px solid #2c323b;border-radius:3px;padding:7px 12px;align-self:center;transition:border-color .2s,color .2s}
+.pn-proj a:hover .pp-k,.pn-proj .pp-all:hover{color:#b9cdea}.pn-proj .pp-all:hover{border-color:#5d6f8a}
+.pn-proj a:hover .pp-t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:620px){.pn-proj{grid-template-columns:1fr 1fr}.pn-proj .pp-all{grid-column:1/-1;grid-row:2;justify-self:center}}
