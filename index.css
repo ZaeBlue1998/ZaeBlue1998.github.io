@@ -82,3 +82,10 @@ body.ix-page header.site{background:color-mix(in srgb,var(--room) 86%,transparen
 .ix-soon a{color:var(--ink);border-bottom:1px solid #4a505a}
 .ix-ctx+.ix-filter{justify-content:center}
 .ix-filter[hidden],.ix-dd[hidden],.ix-menu li[hidden],#ixl>li[hidden]{display:none!important}
+
+/* phones: thumb-sized filters */
+@media(max-width:700px){
+  .ix-ctx button{min-height:44px;padding:0 14px;font-size:14px}
+  .ix-filter{gap:2px 22px}
+  .ix-dd>button{min-height:44px;align-items:center}
+}

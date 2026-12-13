@@ -151,5 +151,12 @@ a.cv:focus-visible{outline:2px solid #b9cdea;outline-offset:4px}
 .cv.is-locked.waking{filter:none;transition-delay:.7s}
 .cv-lock{margin:auto 0 0;font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:15px;line-height:1.2;color:rgba(239,230,210,.75)}
 .sh-note{color:var(--mute);font-size:14px;margin-top:22px}
-@media(max-width:600px){.lk{flex-direction:column;align-items:flex-start}.lk-art pre{font-size:12px}}
+@media(max-width:600px){.lk{flex-direction:column;align-items:stretch}.lk-art{align-self:flex-start}.lk-art pre{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.lk-key,.lk-sh,.lk-pad,.cv.is-locked{transition:none}.lk.shake .lk-pad{animation:none}}
+@media(max-width:700px){
+  /* title first, then the nook; the long intro opens on request */
+  .cw{display:flex;flex-direction:column}
+  .cw>.back{order:0}.cw-h{order:1;margin-top:6px}.cw-intro{order:2}.cw .more-btn{order:3;align-self:flex-start}.cw-nook{order:4;margin:4px 0 30px}.cw-top{order:5}.shelf,.cw-book{order:6}
+  .cw-intro{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:8px}
+  .cw-intro.full{display:block;-webkit-line-clamp:unset}
+}

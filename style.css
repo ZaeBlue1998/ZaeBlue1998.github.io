@@ -374,3 +374,49 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
   .nav-dd.nav-ga>a svg{display:none}
   .nav-dd.nav-ga .nav-menu{display:none!important}
 }
+
+/* phone menu: logo and a menu button; the button opens every section full-screen with its text-art icons */
+.nav-toggle{display:none}
+@media(max-width:700px){
+  header.site{flex-direction:row;align-items:center;gap:12px;padding:14px var(--pad)}
+  header.site>nav{display:none}
+  .nav-toggle{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px;margin-right:-4px;background:none;border:0;color:var(--ink);font:14px "Cascadia Mono",Consolas,Menlo,monospace;cursor:pointer}
+  .nav-toggle .nt-b{color:#5d6f8a}
+  .nav-toggle:focus-visible{outline:2px solid #b9cdea;outline-offset:2px}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  header.site.open{position:fixed;inset:0;z-index:60;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;overscroll-behavior:contain;background:#0c0d0f;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+  header.site.open>nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding:18px 0 40px}
+  header.site.open nav a{font-size:inherit;letter-spacing:0;text-transform:none;border:0}
+  /* a section: its name big, in its landing-page colour, then its pages */
+  header.site.open nav>a,header.site.open .nav-dd>a{display:flex!important;align-items:center;font-family:"Inter Display",var(--f);font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1;padding:16px 0 10px;color:var(--sc,#e6e9ee)}
+  header.site.open .nav-dd>a svg{display:none}
+  header.site.open .nav-dd{display:block!important;border-top:1px solid #1d2026}
+  header.site.open nav>a{border-top:1px solid #1d2026;padding-bottom:16px}
+  header.site.open .nav-ga{--sc:#5c8dff}
+  header.site.open .nav-dd:not(.nav-ga):not(.nav-about){--sc:#d6b26a}
+  header.site.open .nav-about{--sc:#f39abb}
+  header.site.open nav>a[href*="vineyard"]{--sc:#b4dc68}
+  header.site.open nav>a[href*="contact"]{--sc:#e6e9ee}
+  header.site.open .nav-dd .nav-menu{display:block!important;position:static;padding:0 0 12px}
+  header.site.open .nav-menu::before{display:none}
+  header.site.open .nav-menu a{display:flex!important;align-items:center;gap:12px;min-height:44px;padding:4px 0;font-size:17px;color:#c3c8cf;border:0}
+  header.site.open .nav-menu a+a{border:0}
+  header.site.open .nav-menu a[aria-current=page]{color:var(--ink)}
+  header.site.open nav>a.on::after,header.site.open .nav-dd>a.on::after,header.site.open nav>a[aria-current=page]::after{content:"<";font:16px "Cascadia Mono",Consolas,Menlo,monospace;margin-left:10px;opacity:.8;position:static;transform:none;display:inline}
+  header.site.open .nav-menu a[aria-current=page]::after{content:"<";font-family:"Cascadia Mono",Consolas,Menlo,monospace;color:var(--sc);margin-left:2px}
+  header.site.open .nav-menu .mi{display:inline-block!important;opacity:1;width:44px;font-size:14px}
+  header.site.open .nav-menu .mi.mi-2{font-size:10px;line-height:1}
+  header.site.open .nav-menu .mi.mi-l3{font-size:8.5px;line-height:.95}
+  header.site.open .nav-menu a:active .mi-a{display:none}
+  header.site.open .nav-menu a:active .mi-b{display:inline-block}
+  header.site.open .nav-grp{display:block;font:12px "Cascadia Mono",Consolas,Menlo,monospace;color:#5d6f8a;letter-spacing:0;text-transform:none;padding:10px 0 2px;margin:0;border:0}
+  header.site.open .nav-menu .nav-soon{margin-left:8px}
+}
+@media(max-width:700px){
+  /* wide text-art scenes: readable size, swipe sideways */
+  .su-wrap:has(.su-cab){overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+  .su-wrap:has(.su-cab)::-webkit-scrollbar{display:none}
+  .su-desk.su-cab{font-size:10px}
+  .su-wrap.swipe::after{content:"\2190  swipe  \2192";position:sticky;left:0;display:block;width:calc(100vw - 2 * var(--pad));text-align:center;font:12px "Cascadia Mono",Consolas,Menlo,monospace;color:#4a505a;margin-top:10px}
+  .more-btn{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 18px;padding:0;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+}
