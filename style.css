@@ -347,3 +347,22 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .rc-d{font-size:13px;color:var(--mute);margin-top:4px}
 .rc-card:focus-visible{outline:2px solid var(--c);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.rc-track{animation:none}.rc-view{overflow-x:auto}.rc-card[aria-hidden]{display:none}}
+/* tiny text-art icons in the dropdowns; they change frame when pointed at */
+.nav-menu a{display:flex;align-items:center;gap:10px}
+.nav-menu .mi{display:inline-block;width:3.4ch;flex:none;font-family:"Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono","Segoe UI Symbol",monospace;font-size:12px;letter-spacing:0;text-transform:none;color:var(--c);opacity:.75;transition:opacity .2s,transform .2s}
+.nav-menu .mi-b{display:none}
+.nav-menu a:hover .mi,.nav-menu a:focus-visible .mi,.nav-menu a[aria-current=page] .mi{opacity:1}
+.nav-menu a:hover .mi-a,.nav-menu a:focus-visible .mi-a{display:none}
+.nav-menu a:hover .mi-b,.nav-menu a:focus-visible .mi-b{display:inline}
+.nav-menu a:hover .mi{transform:translateX(2px)}
+.nav-menu .nav-grp::before{content:none}
+@media(hover:none),(max-width:700px){.nav-menu .mi{display:none}.nav-menu a{display:inline}}
+.nav-menu .mi.mi-tilt>span{display:inline-block;transform:rotate(var(--tilt));transform-origin:50% 55%}
+.nav-menu .mi.mi-tilt .mi-b{display:none}
+.nav-menu a:hover .mi.mi-tilt .mi-b,.nav-menu a:focus-visible .mi.mi-tilt .mi-b{display:inline-block}
+/* two-line icons (the skull and the soap) */
+.nav-menu .mi.mi-2{font-size:9px;line-height:1;white-space:pre;width:5.6ch;margin:-2px 0}
+.nav-menu a:hover .mi.mi-2 .mi-b,.nav-menu a:focus-visible .mi.mi-2 .mi-b{display:inline-block}
+/* every icon gets the same slot so the labels line up */
+.nav-menu .mi,.nav-menu .mi.mi-2{width:36px;overflow:visible;white-space:pre}
+.nav-menu .mi.mi-l3{font-size:7.5px;line-height:.95;margin:-3px 0}
