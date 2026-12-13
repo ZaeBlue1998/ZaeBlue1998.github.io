@@ -366,3 +366,11 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 /* every icon gets the same slot so the labels line up */
 .nav-menu .mi,.nav-menu .mi.mi-2{width:36px;overflow:visible;white-space:pre}
 .nav-menu .mi.mi-l3{font-size:7.5px;line-height:.95;margin:-3px 0}
+/* Graphic Art menu */
+.nav-menu .nav-soon{margin-left:auto;padding-left:14px;font:10px "Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:0;text-transform:none;color:#5d6f8a}
+@media(hover:none),(max-width:700px){
+  .nav-dd.nav-ga{display:flex}
+  .nav-dd.nav-ga>a{display:inline-flex}
+  .nav-dd.nav-ga>a svg{display:none}
+  .nav-dd.nav-ga .nav-menu{display:none!important}
+}

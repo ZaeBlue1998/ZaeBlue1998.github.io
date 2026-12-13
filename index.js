@@ -72,3 +72,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openDd){var
 
 var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
+
+// ---- show work by where it came from: all / student / personal / client (work.html?c=student etc.) ----
+(function(){
+var bar=document.getElementById('ixc');if(!bar)return;
+var soon=document.getElementById('ixs'),list=document.getElementById('ixl');
+var btns=[].slice.call(bar.querySelectorAll('button'));
+function set(k,push){
+  if(!btns.some(function(b){return b.dataset.ctx===k}))k='all';
+  btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.ctx===k))});
+  [].forEach.call(document.querySelectorAll('#ixl>li,.ix-menu li'),function(li){li.hidden=!(k==='all'||li.dataset.ctx===k)});
+  // each type menu counts only what's showing, and hides when it has nothing
+  [].forEach.call(document.querySelectorAll('.ix-dd'),function(dd){
+    var n=dd.querySelectorAll('.ix-menu li:not([hidden])').length,sup=dd.querySelector('button sup');
+    if(sup)sup.textContent=n;dd.hidden=!n});
+  var empty=!list.querySelector('li:not([hidden])');
+  soon.hidden=!empty;document.getElementById('ixf').hidden=empty;
+  if(push){var u=new URL(location.href);if(k==='all')u.searchParams.delete('c');else u.searchParams.set('c',k);history.replaceState(null,'',u)}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.ctx,true)})});
+set(new URLSearchParams(location.search).get('c')||'all',false);
+})();
