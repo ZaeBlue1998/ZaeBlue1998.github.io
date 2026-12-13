@@ -313,3 +313,4 @@ header nav>a:hover::before,header nav>a:hover::after,header nav>a:focus-visible:
 .pn-proj a:hover .pp-k,.pn-proj .pp-all:hover{color:#b9cdea}.pn-proj .pp-all:hover{border-color:#5d6f8a}
 .pn-proj a:hover .pp-t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(max-width:620px){.pn-proj{grid-template-columns:1fr 1fr}.pn-proj .pp-all{grid-column:1/-1;grid-row:2;justify-self:center}}
+.pf-cta a+a{margin-left:10px}
